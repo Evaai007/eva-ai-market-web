@@ -58,7 +58,8 @@ function render(){
   const outOfStock=!contactOnly&&!item._catalogMissing&&item.unlimited_stock!==true&&Number(item.stock)<=0;
   const unavailable=Boolean(item._catalogMissing)||outOfStock;
   const label=!catalogReady?'Checking…':item._catalogMissing?'Unavailable':contactOnly?'Contact Us':outOfStock?'Out of Stock':'Checkout';
-  return '<article class="item"><div class="icon">AI</div><div><div class="name">'+esc(item.name)+'</div><div class="meta">'+esc(item.category||'')+' · Quantity 1</div></div><div class="price">'+(item._catalogMissing?'—':contactOnly?'Contact for Price':'
+  const priceLabel=item._catalogMissing?'—':contactOnly?'Contact for Price':'$'+Number(item.price_usd||0).toFixed(2);
+  return '<article class="item"><div class="icon">AI</div><div><div class="name">'+esc(item.name)+'</div><div class="meta">'+esc(item.category||'')+' · Quantity 1</div></div><div class="price">'+esc(priceLabel)+'</div><div class="actions"><button class="buy" data-id="'+esc(item.id)+'"'+(!catalogReady||unavailable?' disabled':'')+'>'+label+'</button><button class="remove" data-id="'+esc(item.id)+'">Remove</button></div></article>';
  }).join('');
  document.querySelectorAll('.remove').forEach(button=>button.addEventListener('click',()=>{save(read().filter(item=>String(item.id)!==String(button.dataset.id)));render()}));
  document.querySelectorAll('.buy').forEach(button=>button.addEventListener('click',()=>{
