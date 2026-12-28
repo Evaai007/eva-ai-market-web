@@ -35,6 +35,7 @@ const sanitizeStoreProduct=product=>({
  name:product?.name,
  subtitle:product?.subtitle,
  price_usd:product?.price_usd,
+ stock:product?.stock,
  unlimited_stock:product?.unlimited_stock,
  warranty_days:product?.warranty_days,
  access_label:product?.access_label,
