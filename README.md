@@ -56,3 +56,17 @@ Send the customer key in `X-API-Key` or `Authorization: Bearer`.
 The account store uses approved wallet balance. `purchase_store_product` locks the wallet and product row in one transaction, deducts balance, decrements stock, creates an order, and records the ledger entry atomically. Admins can update stock, process delivery, or refund an order. Delivery details are returned only through the authenticated customer orders endpoint.
 
 Apply `supabase/migrations/20260824_account_store.sql` before enabling the store UI.
+
+
+## Safe browser QA
+
+The repository includes a read-only Cloudflare Browser Run smoke suite. It checks the homepage at 390px, 414px, 430px, and desktop widths, then verifies the catalog, login, cart, checkout, orders, and profile routes. It does not submit deposits, create purchases, alter account data, or deploy the Worker.
+
+Set `BASE_URL` to a Cloudflare Preview URL, plus `CF_ACCOUNT_ID` and a Cloudflare Browser Run API token in `CF_API_TOKEN`, then run:
+
+```sh
+npm install
+npm run test:browser
+```
+
+The test workflow is manually triggered from GitHub Actions so it cannot unexpectedly run against production.
