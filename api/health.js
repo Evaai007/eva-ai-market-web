@@ -15,6 +15,10 @@ async function checkTelegram() {
     result.telegramError = 'Telegram bot token is missing.';
     return result;
   }
+  if (!chatId) {
+    result.telegramError = 'Telegram chat ID is missing.';
+    return result;
+  }
 
   try {
     const botResponse = await fetch(`https://api.telegram.org/bot${token}/getMe`);
@@ -146,20 +150,15 @@ export default async function handler(req, res) {
     checks.supabaseAnonConfigured,
     checks.supabaseServiceConfigured,
     checks.adminEmailConfigured,
-    checks.geminiApiKeyConfigured,
-    checks.openaiApiKeyConfigured,
-    checks.anthropicApiKeyConfigured,
     checks.supabaseReachable,
-    checks.storeTableReachable,
-    checks.telegramTokenConfigured,
-    checks.telegramChatConfigured,
-    checks.telegramBotReachable,
-    checks.telegramChatReachable
+    checks.storeTableReachable
   ];
-
   const ok = requiredChecks.every(Boolean);
+  const aiProvidersReady = checks.geminiApiKeyConfigured && checks.openaiApiKeyConfigured && checks.anthropicApiKeyConfigured;
+  const telegramReady = checks.telegramTokenConfigured && checks.telegramChatConfigured && checks.telegramBotReachable && checks.telegramChatReachable;
   return json(res, ok ? 200 : 503, {
     ok,
+    integrations: { aiProvidersReady, telegramReady },
     checks,
     timestamp: new Date().toISOString()
   });
