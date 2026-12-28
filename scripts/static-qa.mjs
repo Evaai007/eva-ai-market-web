@@ -28,6 +28,17 @@ for (const file of jsFiles) {
 const htmlFiles = files.filter(file => file.endsWith(".html"));
 for (const file of htmlFiles) {
   const html = await fs.readFile(file, "utf8");
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attributes = match[1] || "";
+    if (/\bsrc\s*=|\btype\s*=\s*["'](?:module|application\/json|application\/ld\+json)["']/i.test(attributes)) continue;
+    const source = match[2].trim();
+    if (!source) continue;
+    try {
+      new Function(source);
+    } catch (error) {
+      failures.push({ file: path.relative(root, file), error: "Invalid inline JavaScript: " + error.message });
+    }
+  }
   for (const match of html.matchAll(/<(?:script|link)\b[^>]*?(?:src|href)\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
     const raw = match[1];
     if (/^(?:https?:|\/\/|data:|mailto:|#)/i.test(raw)) continue;
