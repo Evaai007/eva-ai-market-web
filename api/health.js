@@ -120,6 +120,9 @@ export default async function handler(req, res) {
     supabaseAnonConfigured: Boolean(anon),
     supabaseServiceConfigured: Boolean(service),
     adminEmailConfigured: Boolean(adminEmail),
+    geminiApiKeyConfigured: Boolean(process.env.GEMINI_API_KEY || process.env.GIMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GOOGLE_API_KEY),
+    openaiApiKeyConfigured: Boolean(process.env.OPENAI_API_KEY),
+    anthropicApiKeyConfigured: Boolean(process.env.ANTHROPIC_API_KEY),
     supabaseReachable: false,
     storeTableReachable: false
   };
@@ -143,6 +146,9 @@ export default async function handler(req, res) {
     checks.supabaseAnonConfigured,
     checks.supabaseServiceConfigured,
     checks.adminEmailConfigured,
+    checks.geminiApiKeyConfigured,
+    checks.openaiApiKeyConfigured,
+    checks.anthropicApiKeyConfigured,
     checks.supabaseReachable,
     checks.storeTableReachable,
     checks.telegramTokenConfigured,
