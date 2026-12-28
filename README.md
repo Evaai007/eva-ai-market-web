@@ -38,6 +38,7 @@ Never commit real provider keys or the Supabase service-role key.
 
 Optional configuration:
 
+- `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` — both are required for order, deposit, signup, and health-check notifications; all notification paths use the same configured destination.
 - `EVA_REQUESTS_PER_MINUTE` — default `30`, maximum `600`
 - `EVA_MAX_CONCURRENT_REQUESTS` — default `1`, maximum `20`
 - `EVA_ALLOWED_ORIGINS` — comma-separated trusted browser origins
