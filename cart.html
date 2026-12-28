@@ -31,16 +31,45 @@ const KEY='eva-cart-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(x)?x.filter(p=>p&&p.id):[]}catch{return[]}};
 const save=x=>localStorage.setItem(KEY,JSON.stringify(x));
+let catalogReady=false,catalogError='';
+async function syncCart(){
+ try{
+  const response=await fetch('/api/store',{cache:'no-store'});
+  const body=await response.json();
+  if(!response.ok||!Array.isArray(body.products))throw new Error(body.error||'Current catalog unavailable');
+  const products=new Map(body.products.map(p=>[String(p.id),p]));
+  const updated=read().map(item=>{
+   const live=products.get(String(item.id));
+   if(!live)return {...item,_catalogMissing:true};
+   return {id:live.id,name:live.name,category:live.category,price_usd:Number(live.price_usd||0),purchase_mode:live.purchase_mode||'balance',stock:live.stock,unlimited_stock:live.unlimited_stock};
+  });
+  save(updated);catalogReady=true;
+ }catch(error){catalogError=error?.message||'Could not refresh product details.';}
+}
 function render(){
  const items=read(),list=document.getElementById('list');
- const total=items.reduce((s,p)=>s+Number(p.price_usd||0),0);
+ const total=items.reduce((sum,item)=>sum+(!item._catalogMissing?Number(item.price_usd||0):0),0);
  document.getElementById('total').textContent='$'+total.toFixed(2);
  if(!items.length){list.innerHTML='<div class="empty">购物车为空。<br><br><a href="/products.html">去浏览真实产品</a></div>';return;}
- list.innerHTML=items.map(p=>'<article class="item"><div class="icon">AI</div><div><div class="name">'+esc(p.name)+'</div><div class="meta">'+esc(p.category||'')+' · 数量 1</div></div><div class="price">$'+Number(p.price_usd||0).toFixed(2)+'</div><div class="actions"><button class="buy" data-id="'+esc(p.id)+'">去结算</button><button class="remove" data-id="'+esc(p.id)+'">移除</button></div></article>').join('');
- document.querySelectorAll('.remove').forEach(b=>b.addEventListener('click',()=>{save(read().filter(p=>String(p.id)!==String(b.dataset.id)));render()}));
- document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',()=>{const p=read().find(x=>String(x.id)===String(b.dataset.id));if(!p)return;sessionStorage.setItem('eva-checkout-product',JSON.stringify(p));location.href='/checkout.html?id='+encodeURIComponent(p.id)+'&from=cart';}));
+ const warning=catalogError?'<p class="notice">无法验证当前价格和库存：'+esc(catalogError)+'. 请刷新后再结算。</p>':'';
+ list.innerHTML=warning+items.map(item=>{
+  const contactOnly=String(item.purchase_mode||'balance').toLowerCase()!=='balance';
+  const outOfStock=!contactOnly&&!item._catalogMissing&&item.unlimited_stock!==true&&Number(item.stock)<=0;
+  const unavailable=Boolean(item._catalogMissing)||outOfStock;
+  const label=!catalogReady?'Checking…':item._catalogMissing?'Unavailable':contactOnly?'Contact Us':outOfStock?'Out of Stock':'Checkout';
+  return '<article class="item"><div class="icon">AI</div><div><div class="name">'+esc(item.name)+'</div><div class="meta">'+esc(item.category||'')+' · 数量 1</div></div><div class="price">$'+Number(item.price_usd||0).toFixed(2)+'</div><div class="actions"><button class="buy" data-id="'+esc(item.id)+'"'+(!catalogReady||unavailable?' disabled':'')+'>'+label+'</button><button class="remove" data-id="'+esc(item.id)+'">移除</button></div></article>';
+ }).join('');
+ document.querySelectorAll('.remove').forEach(button=>button.addEventListener('click',()=>{save(read().filter(item=>String(item.id)!==String(button.dataset.id)));render()}));
+ document.querySelectorAll('.buy').forEach(button=>button.addEventListener('click',()=>{
+  const item=read().find(x=>String(x.id)===String(button.dataset.id));
+  if(!item||!catalogReady||item._catalogMissing)return;
+  if(String(item.purchase_mode||'balance').toLowerCase()!=='balance'){location.href='https://t.me/eva007_8?text='+encodeURIComponent('Hello, I want to order '+item.name+'. Please send the current price.');return;}
+  if(item.unlimited_stock!==true&&Number(item.stock)<=0)return;
+  sessionStorage.setItem('eva-checkout-product',JSON.stringify(item));
+  location.href='/checkout.html?id='+encodeURIComponent(item.id)+'&from=cart';
+ }));
 }
-render();
+syncCart().then(render);
 </script>
 <script src="/language.js?v=20261223" defer></script>
 </body></html>
