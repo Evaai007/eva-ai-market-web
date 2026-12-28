@@ -1,0 +1,29 @@
+/* Shared desktop layout for customer pages that remain mobile-first on small screens. */
+@media (min-width: 760px) {
+  body { background: #eaf1f8 !important; }
+  body > main.app { width: 100% !important; max-width: 960px !important; min-height: 100svh; margin: 0 auto !important; box-shadow: 0 0 42px rgba(26,83,145,.08); }
+  body > main.app-container { width: 100% !important; max-width: 1120px !important; min-height: 100svh; margin: 0 auto !important; box-shadow: 0 0 42px rgba(26,83,145,.08); }
+  body > main.product-app { width: 100% !important; max-width: 1000px !important; min-height: 100svh; margin: 0 auto !important; box-shadow: 0 0 42px rgba(26,83,145,.08); }
+  body > main.cfg { width: 100% !important; max-width: 900px !important; min-height: 100svh; margin: 0 auto !important; box-shadow: 0 0 42px rgba(26,83,145,.08); }
+  body > main.success-app { width: 100% !important; max-width: 900px !important; min-height: 100svh; margin: 0 auto !important; box-shadow: 0 0 42px rgba(26,83,145,.08); }
+  body > main:not(.app):not(.app-container):not(.product-app):not(.cfg):not(.success-app) { width: 100% !important; max-width: 960px !important; min-height: 100svh; margin: 0 auto !important; box-shadow: 0 0 42px rgba(26,83,145,.08); }
+  nav.bottom, nav.eva-bottom { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: 100% !important; max-width: 960px !important; height: 76px !important; padding-bottom: 0 !important; }
+  body:has(main.app-container) nav.eva-bottom { max-width: 1120px !important; }
+  body:has(main.product-app) nav.bottom { max-width: 1000px !important; }
+  .orders, .list, .tickets, .wrap, .content { max-width: 100% !important; }
+  .card, .order-card, .ticket { border-radius: 16px; }
+  .categories { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 14px !important; }
+  .ref-plans, .choices { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .product-app .hero { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 28px; padding: 28px 34px; }
+  .product-app .detail-art { width: 160px; height: 160px; }
+  .product-app .section { padding: 22px 34px; }
+  .cfg .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .success-app .success { width: min(680px, calc(100% - 56px)); margin: 34px auto; }
+}
+@media (min-width: 1100px) {
+  body > main.app { max-width: 1080px !important; }
+  body > main.product-app { max-width: 1100px !important; }
+  body > main.cfg { max-width: 1000px !important; }
+  body > main:not(.app):not(.app-container):not(.product-app):not(.cfg):not(.success-app) { max-width: 1080px !important; }
+  nav.bottom { max-width: 1080px !important; }
+}
