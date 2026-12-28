@@ -18,7 +18,7 @@ Developer documentation is available at `/api-docs`.
 - `SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `ADMIN_EMAIL`
-- `GEMINI_API_KEY`
+- `GEMINI_API_KEY` (also accepts the legacy Cloudflare binding name `GIMINI_API_KEY`)
 - `OPENAI_API_KEY`
 - `ANTHROPIC_API_KEY`
 
