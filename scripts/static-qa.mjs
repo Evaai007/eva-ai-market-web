@@ -43,7 +43,7 @@ for (const file of htmlFiles) {
     const raw = match[1];
     if (/^(?:https?:|\/\/|data:|mailto:|#)/i.test(raw)) continue;
     const pathname = raw.split(/[?#]/, 1)[0];
-    if (!pathname || pathname.startsWith("javascript:")) continue;
+    if (!pathname || pathname.startsWith("javascript:") || pathname.startsWith("/_vercel/") || pathname.startsWith("/_next/")) continue;
     const target = path.resolve(root, pathname.startsWith("/") ? "." + pathname : path.relative(root, file) + "/../" + pathname);
     try {
       await fs.access(target);
