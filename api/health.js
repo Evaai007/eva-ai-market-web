@@ -1,13 +1,11 @@
 import { json, serviceRequest } from './_supabase.js';
 
-const VERIFIED_TELEGRAM_CHAT_ID='5461634710';
-
 async function checkTelegram() {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = VERIFIED_TELEGRAM_CHAT_ID;
+  const token = String(process.env.TELEGRAM_BOT_TOKEN || '').trim();
+  const chatId = String(process.env.TELEGRAM_CHAT_ID || '').trim();
   const result = {
     telegramTokenConfigured: Boolean(token),
-    telegramChatConfigured: true,
+    telegramChatConfigured: Boolean(chatId),
     telegramBotReachable: false,
     telegramChatReachable: false,
     telegramError: null
