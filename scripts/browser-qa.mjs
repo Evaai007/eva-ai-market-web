@@ -84,6 +84,10 @@ try {
   const routes = [
     ["/products.html", "Products"],
     ["/categories.html", "Categories"],
+    ["/cloud-config.html", "Cloud configuration"],
+    ["/checkout.html", "Checkout"],
+    ["/dashboard.html", "Customer dashboard"],
+    ["/order-success.html", "Order success"],
     ["/login.html", "Login"],
     ["/cart.html", "Cart"],
     ["/orders.html", "Orders"],
@@ -130,6 +134,14 @@ try {
     const name = document.querySelector("#pName")?.textContent || "";
     return name && !/Loading product/i.test(name);
   }, { timeout: 15000 });
+  const detailCartButton = await page.$("#addToCart");
+  assert.ok(detailCartButton, "Product detail exposes an Add to Cart action");
+  await page.click("#addToCart");
+  const detailCartSaved = await page.evaluate(id => {
+    const items = JSON.parse(localStorage.getItem("eva-cart-v1") || "[]");
+    return Array.isArray(items) && items.some(item => String(item.id) === String(id));
+  }, directProduct.id);
+  assert.ok(detailCartSaved, "Product detail Add to Cart persists the selected live product");
   const detailBuyEnabled = await page.$eval("#buyNow", button => !button.disabled);
   assert.ok(detailBuyEnabled, "In-stock product detail has an enabled Buy Now action");
   await page.click("#buyNow");
