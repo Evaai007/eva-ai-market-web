@@ -81,6 +81,29 @@ try {
   assert.ok(store.count > 0, "Public catalog contains real products");
   console.log(`PASS public catalog: ${store.count} products`);
 
+  const health = await page.evaluate(async () => {
+    const response = await fetch("/api/health", { cache: "no-store" });
+    const body = await response.json();
+    return { status: response.status, ok: body.ok, checks: body.checks, integrations: body.integrations };
+  });
+  assert.equal(health.status, 200, "Core service health endpoint responds successfully");
+  assert.equal(health.ok, true, "Core storefront and Supabase health checks pass");
+  assert.equal(health.checks?.supabaseReachable, true, "Supabase is reachable");
+  assert.equal(health.checks?.storeTableReachable, true, "Store catalog table is reachable");
+  console.log("PASS core service health; optional integration readiness is reported separately");
+
+  const publicConfig = await page.evaluate(async () => {
+    const response = await fetch("/api/config", { cache: "no-store" });
+    const body = await response.json();
+    return { status: response.status, hasUrl: Boolean(body.url), hasAnonKey: Boolean(body.anonKey), body };
+  });
+  assert.equal(publicConfig.status, 200, "Public frontend configuration endpoint responds");
+  assert.ok(publicConfig.hasUrl && publicConfig.hasAnonKey, "Public Supabase URL and anon key are configured");
+  for (const key of ["serviceRoleKey", "service_role_key", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEY"]) {
+    assert.equal(Object.prototype.hasOwnProperty.call(publicConfig.body, key), false, "Private backend secret is never exposed in /api/config");
+  }
+  console.log("PASS public configuration contains no service-role secret");
+
   const routes = [
     ["/products.html", "Products"],
     ["/categories.html", "Categories"],
