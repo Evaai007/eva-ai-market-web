@@ -18,8 +18,6 @@ jobs:
     timeout-minutes: 15
     env:
       BASE_URL: ${{ inputs.base_url }}
-      EVA_QA_EMAIL: ${{ secrets.EVA_QA_EMAIL }}
-      EVA_QA_PASSWORD: ${{ secrets.EVA_QA_PASSWORD }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
     steps:
@@ -31,7 +29,7 @@ jobs:
 
       - run: npm install
 
-      - name: Run real Chromium A-Z QA through Cloudflare Browser Run
+      - name: Run read-only responsive and purchase-flow checks through Cloudflare Browser Run
         run: npm run test:browser
 
       - name: Upload browser evidence
