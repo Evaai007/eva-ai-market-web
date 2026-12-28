@@ -19,7 +19,13 @@ async function walk(dir) {
 await walk(root);
 const jsFiles = files.filter(file => /\.(?:js|mjs|cjs)$/.test(file));
 for (const file of jsFiles) {
-  const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
+  const source = await fs.readFile(file, "utf8");
+  // Parse as an ES module so import/export syntax is checked consistently,
+  // regardless of the repository's default package module mode.
+  const result = spawnSync(process.execPath, ["--check", "--input-type=module"], {
+    input: source,
+    encoding: "utf8"
+  });
   if (result.status !== 0) {
     failures.push({ file: path.relative(root, file), error: (result.stderr || result.stdout).trim() });
   }
