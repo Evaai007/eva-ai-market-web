@@ -15,6 +15,11 @@ This branch is a QA candidate. It is not a production release.
 - Added Gemini provider-key compatibility for the existing legacy `GIMINI_API_KEY` binding.
 - Added static JavaScript and local asset checks to the browser QA workflow.
 
+## Validation status
+
+- GitHub Actions Static QA passed on the latest QA code: JavaScript syntax, inline HTML scripts, and local asset references.
+- Browser visual and read-only end-to-end QA has not run because no connected browser session or Cloudflare Preview URL is available in this workspace.
+
 ## Required before release
 
 1. Configure `TELEGRAM_CHAT_ID` as a Cloudflare Worker secret in the target environment. The code intentionally no longer relies on a hardcoded chat destination.
