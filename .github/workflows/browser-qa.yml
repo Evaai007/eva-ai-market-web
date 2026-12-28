@@ -29,6 +29,9 @@ jobs:
 
       - run: npm install
 
+      - name: Run static JavaScript and asset integrity checks
+        run: npm run test:static
+
       - name: Run read-only responsive and purchase-flow checks through Cloudflare Browser Run
         run: npm run test:browser
 
