@@ -27,3 +27,40 @@
   body > main:not(.app):not(.app-container):not(.product-app):not(.cfg):not(.success-app) { max-width: 1080px !important; }
   nav.bottom { max-width: 1080px !important; }
 }
+
+/* EVA AI MARKET homepage desktop overrides (loaded after legacy reference styles). */
+@media (min-width: 760px) {
+  body:not([data-page]) { justify-content: center !important; background: #eaf1f8 !important; }
+  body:not([data-page]) .app { width: 100% !important; max-width: 1200px !important; margin: 0 auto !important; padding-bottom: 104px !important; box-shadow: 0 0 54px rgba(30,88,150,.10) !important; }
+  body:not([data-page]) header { max-width: 1160px !important; margin: 0 auto !important; padding: 24px 34px 18px !important; }
+  body:not([data-page]) .brand b { font-size: 28px !important; }
+  body:not([data-page]) .brand small { font-size: 12px !important; }
+  body:not([data-page]) .search { width: min(680px,calc(100% - 68px)) !important; height: 58px !important; margin: 12px auto 24px !important; border-radius: 29px !important; }
+  body:not([data-page]) .hero { margin: 0 30px 26px !important; max-height: 430px !important; aspect-ratio: 2.37 !important; border-radius: 22px !important; }
+  body:not([data-page]) .categories { max-width: 1140px !important; margin: 0 auto !important; padding: 8px 30px 30px !important; grid-template-columns: repeat(5,minmax(0,1fr)) !important; gap: 18px !important; }
+  body:not([data-page]) .cat { font-size: 13px !important; }
+  body:not([data-page]) .ci { width: 62px !important; height: 62px !important; border-radius: 20px !important; }
+  body:not([data-page]) .section { max-width: 1140px !important; margin: 0 auto !important; padding: 0 30px 30px !important; }
+  body:not([data-page]) .section-head { margin-bottom: 18px !important; }
+  body:not([data-page]) .section-head h2 { font-size: 28px !important; }
+  body:not([data-page]) .section-head p { display: block !important; font-size: 12px !important; }
+  body:not([data-page]) .products { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 16px !important; }
+  body:not([data-page]) .product { min-height: 282px !important; height: auto !important; padding: 18px 16px 16px !important; border-radius: 22px !important; }
+  body:not([data-page]) .product .badge, body:not([data-page]) .product .desc, body:not([data-page]) .product .price-label { display: block !important; }
+  body:not([data-page]) .plogo { width: 68px !important; height: 68px !important; margin-bottom: 12px !important; }
+  body:not([data-page]) .product h3 { font-size: 15px !important; min-height: 38px !important; white-space: normal !important; }
+  body:not([data-page]) .product h3:after { content: none !important; }
+  body:not([data-page]) .desc { font-size: 12px !important; min-height: 48px !important; }
+  body:not([data-page]) .price { font-size: 21px !important; margin: 9px 0 6px !important; }
+  body:not([data-page]) .buy { height: 42px !important; font-size: 13px !important; }
+  body:not([data-page]) .enterprise { display: block !important; width: calc(100% - 60px) !important; max-width: 1140px !important; height: 178px !important; margin: 8px auto 18px !important; padding: 25px 28px !important; }
+  body:not([data-page]) .features { display: grid !important; width: calc(100% - 60px) !important; max-width: 1140px !important; margin: 0 auto 18px !important; gap: 14px !important; }
+  body:not([data-page]) .telegram { display: flex !important; width: calc(100% - 60px) !important; max-width: 1140px !important; margin: 0 auto 22px !important; padding: 14px 18px !important; }
+  body:not([data-page]) .bottom { max-width: 1200px !important; height: 82px !important; padding-bottom: 0 !important; }
+  body:not([data-page]) .bottom a { font-size: 12px !important; gap: 6px !important; }
+  body:not([data-page]) .bottom svg { width: 25px !important; height: 25px !important; }
+}
+@media (min-width: 1024px) {
+  body:not([data-page]) .categories { grid-template-columns: repeat(10,minmax(0,1fr)) !important; gap: 12px !important; }
+  body:not([data-page]) .products { grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 18px !important; }
+}
