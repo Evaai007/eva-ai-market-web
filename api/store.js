@@ -1,7 +1,6 @@
 import { randomUUID, createHash } from 'crypto';
 import { json, requireUser, serviceRequest } from './_supabase.js';
 
-const VERIFIED_TELEGRAM_CHAT_ID='5461634710';
 const PUBLIC_SITE_URL='https://aicloudmarket.shop/';
 const ADMIN_URL='https://aicloudmarket.shop/eva-ops-93k7m2';
 
@@ -47,9 +46,9 @@ const sanitizeStoreProduct=product=>({
 });
 
 async function sendTelegramAlert(text){
- const token=process.env.TELEGRAM_BOT_TOKEN;
- const chatId=VERIFIED_TELEGRAM_CHAT_ID;
- if(!token)return {sent:false,reason:'bot_token_not_configured'};
+ const token=String(process.env.TELEGRAM_BOT_TOKEN||'').trim();
+ const chatId=String(process.env.TELEGRAM_CHAT_ID||'').trim();
+ if(!token||!chatId)return {sent:false,reason:!token?'bot_token_not_configured':'chat_id_not_configured'};
  try{
   const response=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
    method:'POST',
