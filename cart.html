@@ -51,8 +51,8 @@ function render(){
  const items=read(),list=document.getElementById('list');
  const total=items.reduce((sum,item)=>sum+(!item._catalogMissing?Number(item.price_usd||0):0),0);
  document.getElementById('total').textContent='$'+total.toFixed(2);
- if(!items.length){list.innerHTML='<div class="empty">购物车为空。<br><br><a href="/products.html">去浏览真实产品</a></div>';return;}
- const warning=catalogError?'<p class="notice">无法验证当前价格和库存：'+esc(catalogError)+'. 请刷新后再结算。</p>':'';
+ if(!items.length){list.innerHTML='<div class="empty">Your cart is empty.<br><br><a href="/products.html">Browse products</a></div>';return;}
+ const warning=catalogError?'<p class="notice">Could not verify current price and stock: '+esc(catalogError)+'. Refresh before checkout.</p>':'';
  list.innerHTML=warning+items.map(item=>{
   const contactOnly=String(item.purchase_mode||'balance').toLowerCase()!=='balance';
   const outOfStock=!contactOnly&&!item._catalogMissing&&item.unlimited_stock!==true&&Number(item.stock)<=0;
