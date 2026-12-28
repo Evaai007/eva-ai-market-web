@@ -4,6 +4,10 @@ import path from "node:path";
 import puppeteer from "puppeteer-core";
 
 const baseUrl = (process.env.BASE_URL || "https://aicloudmarket.shop").replace(/\/$/, "");
+const baseHost = new URL(baseUrl).hostname.toLowerCase();
+if (baseHost === "aicloudmarket.shop" || baseHost.endsWith(".aicloudmarket.shop")) {
+  throw new Error("Browser QA is restricted to a Cloudflare Preview URL, never the live production domain.");
+}
 const accountId = process.env.CF_ACCOUNT_ID;
 const apiToken = process.env.CF_API_TOKEN;
 
@@ -71,9 +75,18 @@ try {
     ["/categories.html", "Categories"],
     ["/login.html", "Login"],
     ["/cart.html", "Cart"],
-    ["/checkout.html", "Checkout"],
     ["/orders.html", "Orders"],
-    ["/profile.html", "Profile"]
+    ["/profile.html", "Profile"],
+    ["/deposit.html", "Deposit"],
+    ["/deposit-history.html", "Deposit history"],
+    ["/favorites.html", "Favorites"],
+    ["/notifications.html", "Notifications"],
+    ["/my-products.html", "My products"],
+    ["/support.html", "Support"],
+    ["/api-docs.html", "API docs"],
+    ["/forgot-password.html", "Forgot password"],
+    ["/signup.html", "Signup"],
+    ["/reset-password.html", "Reset password"]
   ];
   for (const [route, label] of routes) {
     const response = await page.goto(baseUrl + route, { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -88,6 +101,52 @@ try {
   }));
   assert.ok(authFields.email && authFields.password, "Login page exposes email and password fields");
   console.log("PASS login form fields");
+
+  const directProduct = await page.evaluate(async () => {
+    const response = await fetch("/api/store", { cache: "no-store" });
+    const body = await response.json();
+    const products = Array.isArray(body.products) ? body.products : [];
+    return products.find(p =>
+      String(p.purchase_mode || "balance").toLowerCase() === "balance" &&
+      (p.unlimited_stock === true || Number(p.stock) > 0) &&
+      !/(aws|cloud|gcp|azure|vps|gpu)/i.test(String(p.name || "") + " " + String(p.category || ""))
+    ) || null;
+  });
+  assert.ok(directProduct, "Catalog has at least one in-stock, directly purchasable non-cloud product");
+  await page.goto(baseUrl + "/product.html?id=" + encodeURIComponent(directProduct.id), { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#buyNow", { timeout: 15000 });
+  await page.waitForFunction(() => {
+    const name = document.querySelector("#pName")?.textContent || "";
+    return name && !/Loading product/i.test(name);
+  }, { timeout: 15000 });
+  const detailBuyEnabled = await page.$eval("#buyNow", button => !button.disabled);
+  assert.ok(detailBuyEnabled, "In-stock product detail has an enabled Buy Now action");
+  await page.click("#buyNow");
+  assert.ok(new URL(page.url()).pathname === "/checkout.html", "Buy Now opens checkout");
+  await page.waitForFunction(() => {
+    const name = document.querySelector("#coName")?.textContent || "";
+    return name && !/Loading product/i.test(name);
+  }, { timeout: 15000 });
+  const checkoutReady = await page.evaluate(() => ({
+    product: document.querySelector("#coName")?.textContent || "",
+    payDisabled: document.querySelector("#payNow")?.disabled
+  }));
+  assert.ok(checkoutReady.product, "Checkout displays the selected live product");
+  assert.equal(checkoutReady.payDisabled, true, "Checkout requires terms acceptance before payment");
+  console.log("PASS product detail → checkout; payment was not submitted");
+
+  await page.goto(baseUrl + "/products.html", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector(".cart-add", { timeout: 15000 });
+  const cartProductId = await page.$eval(".cart-add", button => button.dataset.cartId);
+  await page.click(".cart-add");
+  const cartSaved = await page.evaluate(id => {
+    const items = JSON.parse(localStorage.getItem("eva-cart-v1") || "[]");
+    return Array.isArray(items) && items.some(item => String(item.id) === String(id));
+  }, cartProductId);
+  assert.ok(cartSaved, "Add to Cart persists the selected live product");
+  await page.goto(baseUrl + "/cart.html", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector(".item .buy", { timeout: 10000 });
+  console.log("PASS catalog → cart; no purchase was submitted");
 
   if (pageErrors.length) {
     failures.push(...pageErrors.map(error => "Browser console/page error: " + error));
