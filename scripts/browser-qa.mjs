@@ -3,7 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
 
-const baseUrl = (process.env.BASE_URL || "https://aicloudmarket.shop").replace(/\/$/, "");
+const baseUrl = String(process.env.BASE_URL || "").replace(/\/$/, "");
+if (!baseUrl) throw new Error("Set BASE_URL to a Cloudflare Preview URL before running browser QA.");
 const baseHost = new URL(baseUrl).hostname.toLowerCase();
 if (baseHost === "aicloudmarket.shop" || baseHost.endsWith(".aicloudmarket.shop")) {
   throw new Error("Browser QA is restricted to a Cloudflare Preview URL, never the live production domain.");
@@ -53,7 +54,17 @@ try {
   const page = await browser.newPage();
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("console", message => {
-    if (message.type() === "error") pageErrors.push(message.text());
+    const source = message.location()?.url || "";
+    if (message.type() === "error" && source.startsWith(baseUrl)) {
+      pageErrors.push(message.text());
+    }
+  });
+  page.on("requestfailed", request => {
+    try {
+      if (new URL(request.url()).origin === new URL(baseUrl).origin) {
+        pageErrors.push("First-party request failed: " + request.url() + " (" + (request.failure()?.errorText || "unknown") + ")");
+      }
+    } catch {}
   });
 
   await checkViewport(page, 390, 844, "home-390");
