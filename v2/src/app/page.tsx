@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   ArrowRight, BadgeCheck, Bot, ChevronDown, Cloud, Code2, Headphones,
@@ -49,7 +50,7 @@ export default function HomePage() {
         <button className="mobile-menu-button" type="button" aria-label={t("打开菜单", "Open menu")} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
           {mobileMenuOpen ? <X size={20}/> : <Menu size={20}/>}
         </button>
-        <a className="brand" href="/" aria-label="EVA AI MARKET home">
+        <Link className="brand" href="/" aria-label="EVA AI MARKET home">
           <span className="brand-mark">E</span>
           <span>EVA <b>AI MARKET</b><small>GLOBAL DIGITAL MARKETPLACE</small></span>
         </a>
