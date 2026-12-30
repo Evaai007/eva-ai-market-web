@@ -37,3 +37,12 @@ No migration is applied and no wallet, payment, or production integration is cre
 - Protected dashboard validates signed claims on the server.
 - Admin authorization is intentionally not inferred from user metadata; add a trusted server-managed role table and RLS policies in a later security-reviewed module.
 - Configure Supabase Auth Site URL and redirect allow-list to include the local and intended V2 URLs before testing email confirmation/password recovery.
+
+
+## Customer dashboard (Module 5)
+- Protected routes: `/dashboard`, `/dashboard/profile`, `/dashboard/orders`, `/dashboard/wallet`, `/dashboard/deposits`, `/dashboard/settings`.
+- Server pages validate the current Supabase user with `auth.getUser()`; unauthenticated requests redirect to `/login`.
+- Profile display name is stored as non-authoritative Supabase Auth user metadata. It is never used for roles or authorization.
+- Password changes use the authenticated Supabase Auth session.
+- Wallet, order and deposit views intentionally show an unconnected-data state. No schema, balance, transaction, deposit, order, or payment writes are performed.
+- Before enabling account activity, inspect and approve the V2 database schema and owner-scoped RLS policies. Never point this module at production data by default.
