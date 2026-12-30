@@ -28,3 +28,12 @@ npm run build
 ```
 
 No migration is applied and no wallet, payment, or production integration is created in Module 1.
+
+
+## Authentication (Module 4)
+- Routes: `/login`, `/register`, `/forgot-password`, `/reset-password`, `/dashboard`.
+- Email/password flows use Supabase Auth server actions and PKCE callback exchange.
+- `src/proxy.ts` refreshes cookie sessions with `auth.getClaims()`.
+- Protected dashboard validates signed claims on the server.
+- Admin authorization is intentionally not inferred from user metadata; add a trusted server-managed role table and RLS policies in a later security-reviewed module.
+- Configure Supabase Auth Site URL and redirect allow-list to include the local and intended V2 URLs before testing email confirmation/password recovery.
