@@ -1,0 +1,1 @@
+import { AdminHeading, AdminDataUnavailable } from "../admin-ui";export default function Page(){return <><AdminHeading title="CUSTOMERS" subtitle="Customers"/><AdminDataUnavailable module="customers"/></>}
