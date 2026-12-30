@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/components/language-provider";
 import { signOut } from "@/app/auth/actions";
-import { UserRound, LayoutDashboard, ShoppingBag, Wallet, ArrowDownToLine, Settings, ShieldCheck, CircleHelp } from "lucide-react";
+import { UserRound, LayoutDashboard, ShoppingBag, Wallet, ArrowDownToLine, Settings, CircleHelp } from "lucide-react";
 
 const items = [
   { href: "/dashboard", key: "overview", zh: "账户概览", en: "Overview", Icon: LayoutDashboard },
