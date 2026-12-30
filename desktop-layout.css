@@ -76,3 +76,40 @@
   body:not([data-page]) #eva-language-control { right: max(18px,calc((100vw - 1200px)/2 + 18px)) !important; bottom: 96px !important; }
   #eva-language-control { bottom: 96px !important; }
 }
+
+/* 2026-12-30: desktop storefront shell aligned to supplied EVA reference. */
+.eva-desktop-left,.eva-desktop-right{display:none}
+@media(min-width:1180px){
+ body{display:grid!important;grid-template-columns:220px minmax(620px,1fr) 250px;gap:16px;align-items:start;justify-content:stretch!important;max-width:1600px;margin:0 auto!important;padding:14px 16px;background:#f4f7fc!important}
+ .eva-desktop-left,.eva-desktop-right{display:flex;flex-direction:column;gap:16px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+ .eva-desktop-left{grid-column:1;grid-row:1;padding:12px 0}
+ .eva-desktop-right{grid-column:3;grid-row:1;padding-top:12px}
+ body>main.app{grid-column:2;grid-row:1;width:100%!important;max-width:none!important;min-width:0;margin:0!important;padding:0 0 36px!important;border:1px solid #e5ebf4;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(31,76,132,.07)!important}
+ body>.bottom{display:none!important}
+ body>main.app header{padding:18px 24px 14px!important;max-width:none!important}
+ body>main.app .search{width:calc(100% - 48px)!important;margin:0 24px 18px!important;height:48px!important}
+ body>main.app .hero{margin:0 20px 20px!important;aspect-ratio:2.37!important;max-height:none!important}
+ body>main.app .categories,body>main.app .section{max-width:none!important;padding-left:20px!important;padding-right:20px!important}
+ body>main.app .categories{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}
+ body>main.app .products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+ body>main.app .product{height:auto!important;min-height:250px!important;padding:15px 12px!important}
+ body>main.app .product .badge,body>main.app .product .desc,body>main.app .product .price-label{display:block!important}
+ body>main.app .product h3{white-space:normal!important}
+ body>main.app .product h3:after{content:none!important}
+ body>main.app .enterprise,body>main.app .features,body>main.app .telegram{display:flex!important;width:calc(100% - 40px)!important;max-width:none!important;margin-left:20px!important;margin-right:20px!important}
+ body>main.app .features{display:grid!important}
+ body>main.app .enterprise{display:block!important}
+ .eva-rail-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#0b2148;font-size:19px;font-weight:950;padding:4px 12px 20px}
+ .eva-rail-brand img{width:46px;height:46px;object-fit:contain}
+ .eva-desktop-left nav{display:flex;flex-direction:column;gap:5px}
+ .eva-desktop-left nav a{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:13px;color:#14294b;text-decoration:none;font-weight:750;font-size:14px}
+ .eva-desktop-left nav a.is-active,.eva-desktop-left nav a:hover{background:#167cf2;color:#fff}
+ .eva-rail-vip,.eva-rail-contact,.eva-wallet-card,.eva-quick-card,.eva-right-vip{display:flex;flex-direction:column;text-decoration:none;border:1px solid #e5ebf5;border-radius:16px;padding:16px;background:#fff;color:#10264b;box-shadow:0 8px 22px rgba(31,76,132,.06)}
+ .eva-rail-vip{margin-top:8px;background:linear-gradient(145deg,#061d48,#123c7a);color:white;gap:8px}
+ .eva-rail-vip b,.eva-right-vip b{font-size:18px}.eva-rail-vip span,.eva-right-vip span{font-size:12px;opacity:.8}.eva-rail-vip strong,.eva-right-vip strong{margin-top:8px;padding:9px 12px;border-radius:20px;background:#ffc83d;color:#15264b;text-align:center;font-size:12px}
+ .eva-rail-contact{gap:6px;font-size:13px}.eva-rail-contact small{color:#13a66a;margin-top:5px}
+ .eva-wallet-card{background:linear-gradient(140deg,#1267ee,#773de8);color:white;gap:14px}.eva-wallet-card span{font-weight:800}.eva-wallet-card b{font-size:13px}.eva-wallet-card strong{background:white;color:#135be1;border-radius:20px;padding:9px 14px;text-align:center}
+ .eva-quick-card{gap:0}.eva-quick-card h3{margin:0 0 10px;font-size:15px}.eva-quick-card a{display:flex;justify-content:space-between;gap:6px;padding:10px 0;color:#14294b;text-decoration:none;font-size:12px;border-top:1px solid #edf1f7}
+ .eva-right-vip{align-items:center;text-align:center;background:linear-gradient(145deg,#071b40,#102f69);color:#fff;gap:7px}.eva-right-vip div{font-size:46px;color:#ffd34e}
+}
+@media(min-width:760px) and (max-width:1179px){.eva-desktop-left,.eva-desktop-right{display:none}}
