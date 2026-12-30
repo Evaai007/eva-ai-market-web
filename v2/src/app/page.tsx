@@ -53,7 +53,7 @@ export default function HomePage() {
         <Link className="brand" href="/" aria-label="EVA AI MARKET home">
           <span className="brand-mark">E</span>
           <span>EVA <b>AI MARKET</b><small>GLOBAL DIGITAL MARKETPLACE</small></span>
-        </a>
+        </Link>
         <label className="header-search">
           <Search size={17}/>
           <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label={t("搜索商品", "Search products")} placeholder={t("搜索 AI 产品、服务或品牌...", "Search AI products, services or brands...")}/>
