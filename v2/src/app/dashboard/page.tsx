@@ -1,15 +1,8 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { ShoppingBag, Wallet, ArrowDownToLine, UserRound, ArrowRight, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/app/auth/actions";
-
-export const dynamic = "force-dynamic";
-
-export default async function DashboardPage() {
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.getClaims();
-  const claims = data?.claims;
-  if (error || !claims?.sub) redirect("/login");
-  const email = typeof claims.email === "string" ? claims.email : "Account";
-  return <main className="dashboard-page"><section className="dashboard-card"><span className="eyebrow">EVA AI MARKET · ACCOUNT</span><h1>Welcome to your dashboard</h1><p>Signed in as <b>{email}</b></p><div className="dashboard-links"><Link href="/products">Browse products →</Link><Link href="/">Marketplace home →</Link></div><form action={signOut}><button className="auth-submit" type="submit">Sign out</button></form></section></main>;
-}
+import { DashboardShell } from "./dashboard-shell";
+import { DashboardHeading } from "./dashboard-ui";
+export const dynamic="force-dynamic";
+export default async function DashboardPage(){const supabase=await createClient();const {data:{user},error}=await supabase.auth.getUser();if(error||!user)redirect("/login");const name=typeof user.user_metadata?.display_name==="string"?user.user_metadata.display_name:"";const email=user.email??"Account";return <DashboardShell email={email} name={name}><DashboardHeading eyebrow="ACCOUNT OVERVIEW" title="Welcome to your account" subtitle="Manage your profile, orders and account activity."/><section className="account-welcome"><div><span className="account-welcome-kicker">EVA AI MARKET CUSTOMER CENTER</span><h2>{name?"Hello, "+name:"Welcome back"}</h2><p>Your account information is protected by your signed-in session.</p></div><div className="account-welcome-icon"><ShieldCheck size={34}/></div></section><div className="account-stat-grid"><article><span><Wallet size={18}/> Wallet</span><b>Not available</b><small>Balance data is not connected yet</small></article><article><span><ShoppingBag size={18}/> Orders</span><b>Not available</b><small>Order records are not connected yet</small></article><article><span><ArrowDownToLine size={18}/> Deposits</span><b>Not available</b><small>Deposit records are not connected yet</small></article></div><h2 className="account-section-title">Quick access</h2><div className="account-quick-grid"><Link href="/dashboard/profile"><UserRound/><span><b>Profile</b><small>View and update your name</small></span><ArrowRight className="quick-arrow"/></Link><Link href="/dashboard/orders"><ShoppingBag/><span><b>Order history</b><small>Review your purchases</small></span><ArrowRight className="quick-arrow"/></Link><Link href="/dashboard/wallet"><Wallet/><span><b>Wallet</b><small>View wallet information</small></span><ArrowRight className="quick-arrow"/></Link><Link href="/dashboard/deposits"><ArrowDownToLine/><span><b>Deposit history</b><small>Review deposit activity</small></span><ArrowRight className="quick-arrow"/></Link></div></DashboardShell>}
