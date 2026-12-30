@@ -46,3 +46,12 @@ No migration is applied and no wallet, payment, or production integration is cre
 - Password changes use the authenticated Supabase Auth session.
 - Wallet, order and deposit views intentionally show an unconnected-data state. No schema, balance, transaction, deposit, order, or payment writes are performed.
 - Before enabling account activity, inspect and approve the V2 database schema and owner-scoped RLS policies. Never point this module at production data by default.
+
+
+## Secure admin console (Module 6)
+- Admin routes: `/admin`, `/admin/products`, `/admin/pricing`, `/admin/customers`, `/admin/orders`, `/admin/deposits`, and `/admin/reviews`.
+- Access is denied by default unless the server-only `ADMIN_EMAILS` environment variable contains the exact verified Supabase Auth email. The guard calls `auth.getUser()` and requires `email_confirmed_at`; it never trusts `user_metadata`, `app_metadata`, client input, or JWT role metadata.
+- Configure `ADMIN_EMAILS` as a comma-separated list in the V2 server environment only. Never prefix it with `NEXT_PUBLIC_`.
+- Management screens are intentionally read-only placeholders because no isolated V2 management schema has been approved or connected. They do not query or modify any database, customer, product, order, deposit, price, or review records.
+- No admin CRUD actions, deposit approvals, wallet changes, payment transactions, or production integrations are enabled in this module.
+- Before activating management, create/review a separate V2 schema and owner-scoped RLS policies, then implement every sensitive server action with `requireAdmin()` and an auditable transaction design.
