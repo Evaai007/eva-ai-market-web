@@ -1,9 +1,9 @@
 # Module 6 isolated V2 setup
-IMPORTANT: This migration is for a NEW, isolated V2 Supabase project only. Never apply it to the legacy production project.
-Admin access requires two independent checks:
-1. Server-side ADMIN_EMAILS allowlist containing the verified Auth email.
-2. Exact V2 Auth UUID manually inserted into private.admin_members.
-Never use user_metadata or app_metadata for authorization. Keep ADMIN_EMAILS server-only.
-Migration file: supabase/migrations/20261230100000_admin_management.sql
-It creates products, product price versions, orders, deposits, reviews, private admin membership and audit log. RLS is enabled on every public table. Orders are read-only in this module. Deposit review changes only review status; no payment execution, wallet credit, withdrawal or financial transaction exists.
-After creating the separate V2 project, apply migration there, run Supabase security/performance advisors, bootstrap the verified V2 Auth UUID, then test anon/non-admin/admin access. No remote database was changed during this commit.
+IMPORTANT: Apply these migrations only to a NEW isolated V2 Supabase project. Never apply to legacy production.
+Admin access requires both the server-only ADMIN_EMAILS allowlist (verified Supabase Auth email) and the exact V2 Auth UUID in private.admin_members. Never use user_metadata or app_metadata for authorization.
+Apply migrations in order:
+1. supabase/migrations/20261230100000_admin_management.sql
+2. supabase/migrations/20261230110000_customer_directory.sql
+The first creates products, price versions, orders, deposits, reviews, admin membership and audit log with RLS. The second creates a minimal customer directory projection for new signups only; it does not backfill existing users. Customer directory exposes only account UUID, email and registration date to admins.
+Admin workflows: create draft product, activate/archive product, create versioned prices, read orders, review deposit evidence/status (no chain verification or wallet credit), moderate reviews, read minimal customer directory. Financial transfers, payment processing, withdrawals and balance mutation are not implemented.
+After migration: run Supabase security/performance advisors; add the verified V2 Auth UUID to private.admin_members manually; set ADMIN_EMAILS on V2 hosting; test anon, non-admin and admin access. No remote database has been modified by the GitHub commits.
