@@ -28,11 +28,22 @@ async function authenticatedContext(req, res) {
   return { url, service, user: await response.json() };
 }
 
+function blockPreviewWrite(req, res) {
+  const method = String(req.method || 'GET').toUpperCase();
+  if (process.env.VERCEL_ENV === 'preview' && !['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+    json(res, 403, { error: 'This Vercel Preview is read-only. Purchases, deposits and account changes are disabled until an isolated test database is connected.' });
+    return true;
+  }
+  return false;
+}
+
 export async function requireUser(req, res) {
+  if (blockPreviewWrite(req, res)) return null;
   return authenticatedContext(req, res);
 }
 
 export async function requireAdmin(req, res) {
+  if (blockPreviewWrite(req, res)) return null;
   const ctx = await authenticatedContext(req, res);
   if (!ctx) return null;
   const configured = String(process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || '')
@@ -57,6 +68,10 @@ export async function requireAdmin(req, res) {
 }
 
 export async function serviceRequest(ctx, path, options = {}) {
+  const method = String(options.method || 'GET').toUpperCase();
+  if (process.env.VERCEL_ENV === 'preview' && !['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+    return new Response(JSON.stringify({ message: 'Preview environment is read-only.' }), { status: 403, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+  }
   return fetch(`${ctx.url}/rest/v1/${path}`, {
     ...options,
     headers: {

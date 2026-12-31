@@ -319,6 +319,7 @@ async function submitDepositWithRefresh(req,res){
 }
 
 export default async function handler(req,res){
+ if(process.env.VERCEL_ENV==='preview'&&req.method!=='GET'&&req.method!=='HEAD')return json(res,403,{error:'This Vercel Preview is read-only. Purchases, deposits and signup notifications are disabled until an isolated test environment is connected.'});
  if(req.method==='POST'&&req.body?.action==='notify_signup')return notifySignup(req,res);
  if(req.method==='POST'&&req.body?.action==='submit_deposit')return submitDepositWithRefresh(req,res);
  if(req.method==='GET'&&req.query?.view!=='orders'){
