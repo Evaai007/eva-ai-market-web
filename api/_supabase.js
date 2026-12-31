@@ -30,7 +30,8 @@ async function authenticatedContext(req, res) {
 
 function blockPreviewWrite(req, res) {
   const method = String(req.method || 'GET').toUpperCase();
-  if (process.env.VERCEL_ENV === 'preview' && !['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+  const readOnlyPreviewRpc = method === 'POST' && ['rpc/admin_list_deposits', 'rpc/admin_site_visit_stats', 'rpc/admin_site_visit_countries'].includes(String(path).split('?')[0]);
+  if (process.env.VERCEL_ENV === 'preview' && !['GET', 'HEAD', 'OPTIONS'].includes(method) && !readOnlyPreviewRpc) {
     json(res, 403, { error: 'This Vercel Preview is read-only. Purchases, deposits and account changes are disabled until an isolated test database is connected.' });
     return true;
   }
