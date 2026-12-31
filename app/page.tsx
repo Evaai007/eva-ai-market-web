@@ -1,34 +1,5 @@
+"use client";
 import Link from "next/link";
-import { ProductCatalog } from "@/app/components/product-catalog";
-
-export default function HomePage() {
-  return (
-    <>
-      <section className="hero-section">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <span className="eyebrow"><i /> GLOBAL DIGITAL MARKETPLACE</span>
-            <h1>Power your work with <span>AI.</span></h1>
-            <p>Discover digital AI services with clear pricing, reliable support and a smooth buying experience.</p>
-            <div className="hero-actions">
-              <Link className="button button-primary" href="/catalog">Explore products <span>↗</span></Link>
-              <a className="button button-outline" href="https://t.me/evaaimarketshop" target="_blank" rel="noreferrer">Talk to support</a>
-            </div>
-            <div className="hero-proof"><span>✓ Clear product information</span><span>✓ Global customer support</span><span>✓ Secure account access</span></div>
-          </div>
-          <div className="hero-visual" aria-label="EVA AI marketplace illustration">
-            <div className="orb orb-one" /><div className="orb orb-two" />
-            <div className="visual-panel"><span className="visual-label">EVA DIGITAL MARKET</span><div className="visual-symbol">E</div><strong>AI tools.<br />One marketplace.</strong><small>Explore · Compare · Connect</small></div>
-            <span className="float-tag tag-top">AI SERVICES</span><span className="float-tag tag-bottom">GLOBAL ACCESS</span>
-          </div>
-        </div>
-      </section>
-      <section className="trust-strip"><div className="container trust-items"><span>Curated digital services</span><span>Transparent USD pricing</span><span>Support when you need it</span></div></section>
-      <section className="container section-space">
-        <div className="section-heading"><div><span className="eyebrow">DISCOVER</span><h2>Popular products</h2><p>Explore the live catalog from EVA AI MARKET.</p></div><Link href="/catalog" className="text-link">View all products ↗</Link></div>
-        <ProductCatalog limit={6} />
-      </section>
-      <section className="container support-banner"><div><span className="eyebrow">HERE TO HELP</span><h2>Need help choosing a service?</h2><p>Our support team can help with product availability and questions.</p></div><a className="button button-primary" href="https://t.me/evaaimarketshop" target="_blank" rel="noreferrer">Contact support ↗</a></section>
-    </>
-  );
-}
+import {ProductCatalog} from "@/app/components/product-catalog";
+import {useLanguage} from "@/app/components/language-provider";
+export default function HomePage(){const {language}=useLanguage();const bn=language==="bn";return <><section className="hero-section"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow"><i/>{bn?"বিশ্বব্যাপী ডিজিটাল মার্কেটপ্লেস":"GLOBAL DIGITAL MARKETPLACE"}</span><h1>{bn?<>আপনার কাজে AI-এর <span>শক্তি</span> যোগ করুন।</>:<>Power your work with <span>AI.</span></>}</h1><p>{bn?"স্বচ্ছ মূল্য, নির্ভরযোগ্য সাপোর্ট এবং সহজ কেনাকাটার অভিজ্ঞতায় AI ও ডিজিটাল সার্ভিস খুঁজে নিন।":"Discover digital AI services with clear pricing, reliable support and a smooth buying experience."}</p><div className="hero-actions"><Link className="button button-primary" href="/catalog">{bn?"প্রোডাক্ট দেখুন":"Explore products"} <span>↗</span></Link><a className="button button-outline" href="https://t.me/evaaimarketshop" target="_blank" rel="noreferrer">{bn?"সাপোর্টে যোগাযোগ":"Talk to support"}</a></div><div className="hero-proof"><span>✓ {bn?"স্পষ্ট প্রোডাক্ট তথ্য":"Clear product information"}</span><span>✓ {bn?"বিশ্বব্যাপী কাস্টমার সাপোর্ট":"Global customer support"}</span><span>✓ {bn?"নিরাপদ অ্যাকাউন্ট":"Secure account access"}</span></div></div><div className="hero-visual" aria-label="EVA AI marketplace illustration"><div className="orb orb-one"/><div className="orb orb-two"/><div className="visual-panel"><span className="visual-label">EVA DIGITAL MARKET</span><div className="visual-symbol">E</div><strong>{bn?<>AI সার্ভিস।<br/>একটি মার্কেটপ্লেস।</>:<>AI tools.<br/>One marketplace.</>}</strong><small>Explore · Compare · Connect</small></div><span className="float-tag tag-top">AI SERVICES</span><span className="float-tag tag-bottom">GLOBAL ACCESS</span></div></div></section><section className="trust-strip"><div className="container trust-items"><span>{bn?"বাছাইকৃত ডিজিটাল সার্ভিস":"Curated digital services"}</span><span>{bn?"স্বচ্ছ USD মূল্য":"Transparent USD pricing"}</span><span>{bn?"প্রয়োজনে সাপোর্ট":"Support when you need it"}</span></div></section><section className="container section-space"><div className="section-heading"><div><span className="eyebrow">{bn?"আবিষ্কার করুন":"DISCOVER"}</span><h2>{bn?"জনপ্রিয় প্রোডাক্ট":"Popular products"}</h2><p>{bn?"EVA AI MARKET-এর বর্তমান ক্যাটালগ থেকে প্রোডাক্ট দেখুন।":"Explore the live catalog from EVA AI MARKET."}</p></div><Link href="/catalog" className="text-link">{bn?"সব প্রোডাক্ট দেখুন ↗":"View all products ↗"}</Link></div><ProductCatalog limit={6}/></section><section className="container support-banner"><div><span className="eyebrow">{bn?"আমরা সাহায্য করতে প্রস্তুত":"HERE TO HELP"}</span><h2>{bn?"সার্ভিস বাছাইয়ে সাহায্য দরকার?":"Need help choosing a service?"}</h2><p>{bn?"প্রোডাক্টের স্টক ও অন্যান্য প্রশ্নে আমাদের সাপোর্ট টিম সাহায্য করবে।":"Our support team can help with product availability and questions."}</p></div><a className="button button-primary" href="https://t.me/evaaimarketshop" target="_blank" rel="noreferrer">{bn?"সাপোর্টে যোগাযোগ ↗":"Contact support ↗"}</a></section></>;}
