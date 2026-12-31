@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useEffect,useMemo,useState } from "react";
-import { useLanguage } from "./language-provider";
-type StoreProduct={id:string;category?:string|null;name?:string|null;subtitle?:string|null;name_en?:string|null;name_bn?:string|null;subtitle_en?:string|null;subtitle_bn?:string|null;price_usd?:number|string|null;stock?:number|null;unlimited_stock?:boolean|null;warranty_days?:number|null;access_label?:string|null;official_price_label?:string|null;logo_url?:string|null;brand_domain?:string|null};
+import {useEffect,useMemo,useState} from "react";
+import {useLanguage} from "./language-provider";
+type StoreProduct={id:string;category?:string|null;name?:string|null;subtitle?:string|null;name_en?:string|null;name_bn?:string|null;subtitle_en?:string|null;subtitle_bn?:string|null;price_usd?:number|string|null;unlimited_stock?:boolean|null;warranty_days?:number|null;access_label?:string|null;official_price_label?:string|null;logo_url?:string|null;brand_domain?:string|null};
 function money(value:StoreProduct["price_usd"]){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(Number(value??0));}
 function imageUrl(product:StoreProduct){const value=String(product.logo_url||"").trim();if(!value)return "";if(/^https?:\/\//i.test(value))return value;return value.startsWith("/")?value:"/"+value;}
 export function ProductCatalog({limit}:{limit?:number}){const {language,t}=useLanguage();const [products,setProducts]=useState<StoreProduct[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [query,setQuery]=useState("");const [category,setCategory]=useState("all");
-async function loadProducts(){setLoading(true);setError("");try{const response=await fetch("/api/store",{cache:"no-store"});const body=await response.json();if(!response.ok)throw new Error(body.error||"Could not load products.");setProducts(Array.isArray(body.products)?body.products:[]);}catch(cause){setError(cause instanceof Error?cause.message:"Could not load products.");}finally{setLoading(false);}}
+async function loadProducts(){setLoading(true);setError("");try{const response=await fetch("/api/catalog",{cache:"no-store"});const body=await response.json();if(!response.ok)throw new Error(body.error||"Could not load products.");setProducts(Array.isArray(body.products)?body.products:[]);}catch(cause){setError(cause instanceof Error?cause.message:"Could not load products.");}finally{setLoading(false);}}
 useEffect(()=>{void loadProducts();},[]);
 const categories=useMemo(()=>["all",...Array.from(new Set(products.map(item=>item.category).filter(Boolean) as string[]))],[products]);
 const filtered=useMemo(()=>{const needle=query.trim().toLowerCase();const rows=products.filter(item=>{const matchesCategory=category==="all"||item.category===category;const matchesQuery=!needle||[item.name,item.name_en,item.name_bn,item.subtitle,item.subtitle_en,item.subtitle_bn,item.category,item.brand_domain].some(value=>String(value||"").toLowerCase().includes(needle));return matchesCategory&&matchesQuery;});return typeof limit==="number"?rows.slice(0,limit):rows;},[products,query,category,limit]);
