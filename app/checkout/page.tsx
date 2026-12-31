@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import {useEffect,useState} from "react";
+import {Suspense,useEffect,useState} from "react";
 import {useSearchParams} from "next/navigation";
 import {getSupabaseClient} from "@/lib/supabase";
 type Product={id:string;name:string;subtitle?:string;price_usd:number|string;logo_url?:string};
@@ -10,4 +10,4 @@ async function confirmPurchase(){if(!product)return;const yes=window.confirm("Co
 if(busy)return <div className="container page-space"><div className="state-card">Preparing secure checkout…</div></div>;if(error||!product)return <div className="container page-space"><div className="state-card state-error">{error||"Product not found."}<p><Link href="/catalog">Back to catalog</Link></p></div></div>;
 return <div className="container page-space"><div className="page-heading"><span className="eyebrow">SECURE CHECKOUT</span><h1>Review your order</h1><p>Confirm the selected product before submitting a real purchase.</p></div><section className="detail-card"><div className="detail-top"><div className="detail-art">{product.logo_url?<img src={product.logo_url} alt=""/>:<span>{product.name.slice(0,1)}</span>}</div><div><span className="product-category">Order item</span><h2>{product.name}</h2><p>{product.subtitle}</p></div></div><div className="detail-price"><span>Order total</span><strong>{new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(product.price_usd||0))}</strong></div><div className="detail-facts"><div><span>Available EVA Balance</span><b>{balance===null?"—":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(balance)}</b></div></div>{message&&<p className="auth-message" role="status">{message}</p>}<button className="button button-primary" onClick={()=>void confirmPurchase()} disabled={purchasing}>{purchasing?"Submitting…":"Confirm purchase"}</button><p className="auth-foot">A real purchase is submitted only after you press Confirm purchase and approve the browser confirmation. The existing server-side purchase endpoint validates your account balance.</p></section></div>;
 }
-export default function CheckoutPage(){return <CheckoutContent/>;}
+export default function CheckoutPage(){return <Suspense fallback={<div className="container page-space"><div className="state-card">Loading checkout…</div></div>}><CheckoutContent/></Suspense>;}
