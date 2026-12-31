@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import {useEffect,useState} from "react";\nimport {useLanguage} from "@/app/components/language-provider";
+import {useEffect,useState} from "react";
+import {useLanguage} from "@/app/components/language-provider";
 type Product={id:string;name:string;price_usd:number|string;subtitle?:string;logo_url?:string};
 export default function CartPage(){const {language}=useLanguage();const zh=language==="zh";const bn=language==="bn";const [products,setProducts]=useState<Product[]>([]);const [ids,setIds]=useState<string[]>([]);const [loading,setLoading]=useState(true);
 useEffect(()=>{const saved=JSON.parse(window.localStorage.getItem("eva-cart")||"[]");const list=Array.isArray(saved)?saved.filter((x):x is string=>typeof x==="string"):[];setIds(list);fetch("/api/catalog",{cache:"no-store"}).then(r=>r.json()).then(b=>setProducts((b.products||[]).filter((p:Product)=>list.includes(p.id)))).catch(()=>setProducts([])).finally(()=>setLoading(false));},[]);
