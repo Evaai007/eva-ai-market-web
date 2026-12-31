@@ -2,7 +2,8 @@
 import Link from "next/link";
 import {Suspense,useEffect,useState} from "react";
 import {useSearchParams} from "next/navigation";
-import {getSupabaseClient} from "@/lib/supabase";\nimport {useLanguage} from "@/app/components/language-provider";
+import {getSupabaseClient} from "@/lib/supabase";
+import {useLanguage} from "@/app/components/language-provider";
 type Product={id:string;name:string;subtitle?:string;price_usd:number|string;logo_url?:string};
 function CheckoutContent(){const {language}=useLanguage();const zh=language==="zh";const bn=language==="bn";const params=useSearchParams();const id=params.get("productId")||"";const [product,setProduct]=useState<Product|null>(null);const [balance,setBalance]=useState<number|null>(null);const [error,setError]=useState("");const [busy,setBusy]=useState(true);const [purchasing,setPurchasing]=useState(false);const [message,setMessage]=useState("");
 useEffect(()=>{let active=true;Promise.all([fetch("/api/catalog",{cache:"no-store"}).then(r=>r.json()),getSupabaseClient()]).then(async([body,client])=>{const found=(body.products||[]).find((p:Product)=>p.id===id);if(!found)throw new Error("Product not found.");const {data:{session}}=await client.auth.getSession();if(!session){window.location.assign("/login?next="+encodeURIComponent("/checkout?productId="+id));return;}const wallet=await client.from("wallets").select("balance_usd").eq("user_id",session.user.id).maybeSingle();if(active){setProduct(found);setBalance(Number(wallet.data?.balance_usd||0));}}).catch(e=>{if(active)setError(e instanceof Error?e.message:"Checkout unavailable.");}).finally(()=>{if(active)setBusy(false);});return()=>{active=false;};},[id]);
