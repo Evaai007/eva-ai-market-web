@@ -63,7 +63,7 @@ body.eva-homepage .eva-quick-card a{border-color:#20345c!important}
  body.eva-homepage .app{border-color:#1b315d!important;background:#050c1d!important}
  body.eva-homepage .app header{max-width:none!important;position:relative;min-height:86px;padding:18px 24px!important}
  body.eva-homepage .app header .brand{max-width:245px}
- body.eva-homepage .app .search{position:absolute;left:28%;top:18px;width:48%!important;max-width:540px;height:48px!important;margin:0!important}
+ body.eva-homepage .app .search{position:absolute;left:38%;top:18px;width:40%!important;max-width:540px;height:48px!important;margin:0!important}
  body.eva-homepage .app .hero{margin:0 20px 20px!important}
  body.eva-homepage .app .section{padding-bottom:24px!important}
  body.eva-homepage .app .products{grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -77,7 +77,7 @@ body.eva-homepage .eva-quick-card a{border-color:#20345c!important}
  body.eva-homepage>main.app{background:#050c1d!important;border-color:#1b315d!important;border-radius:20px!important}
  body.eva-homepage>.eva-desktop-left{padding:12px 0!important}
  body.eva-homepage>.eva-desktop-right{padding-top:12px!important}
- body.eva-homepage>main.app .app .search{left:28%;width:48%!important}
+ body.eva-homepage>main.app .app .search{left:38%;width:40%!important}
  body.eva-homepage>main.app .products{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  body.eva-homepage>main.app .product{min-height:242px!important}
  body.eva-homepage>.eva-desktop-left nav a{padding:13px 14px!important}
@@ -110,4 +110,27 @@ body.eva-homepage .eva-quick-card a{border-color:#20345c!important}
  body.eva-homepage .app .telegram small{font-size:8px!important}
  body.eva-homepage .app .telegram a{font-size:9px!important;padding:8px!important}
  body.eva-homepage .bottom{max-width:430px!important}
+}
+
+/* VIP promo banner elements from the approved reference */
+body.eva-homepage .eva-vip-banner{display:flex!important;align-items:center;gap:16px}
+body.eva-homepage .eva-vip-crown{font-size:clamp(36px,4vw,58px);line-height:1;filter:drop-shadow(0 5px 12px rgba(255,190,40,.32))}
+body.eva-homepage .eva-vip-copy{position:relative;z-index:2;min-width:0}
+body.eva-homepage .eva-vip-copy h3{margin:0!important;font-size:clamp(18px,2vw,25px)!important;white-space:nowrap}
+body.eva-homepage .eva-vip-copy p{margin:7px 0 0!important;font-size:12px!important}
+body.eva-homepage .eva-vip-gift{margin-left:auto;font-size:clamp(34px,4vw,58px);filter:drop-shadow(0 5px 12px rgba(255,190,40,.28))}
+body.eva-homepage .eva-vip-banner .consult{position:relative;right:auto;bottom:auto;z-index:4;flex:0 0 auto;height:44px;padding:0 24px;font-size:14px}
+@media(max-width:759px){
+ body.eva-homepage .eva-vip-banner{gap:9px;padding:12px!important}
+ body.eva-homepage .eva-vip-crown{font-size:36px}
+ body.eva-homepage .eva-vip-copy h3{font-size:14px!important;white-space:normal;line-height:1.25}
+ body.eva-homepage .eva-vip-copy p{font-size:8px!important;line-height:1.35}
+ body.eva-homepage .eva-vip-gift{font-size:32px}
+ body.eva-homepage .eva-vip-banner .consult{position:absolute;right:10px;bottom:9px;height:29px;padding:0 12px;font-size:9px}
+ body.eva-homepage .eva-vip-copy{padding-bottom:24px}
+}
+@media(min-width:760px){
+ body.eva-homepage .eva-vip-banner{justify-content:space-between}
+ body.eva-homepage .eva-vip-copy{flex:1}
+ body.eva-homepage .eva-vip-gift{margin-right:4px}
 }
