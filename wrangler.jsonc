@@ -15,5 +15,17 @@
       "/v1/*"
     ]
   },
-  "previews": {}
+  "previews": {},
+  "env": {
+    "qa": {
+      "name": "eva-ai-market-qa",
+      "workers_dev": true,
+      "preview_urls": true,
+      "previews": {
+        "vars": {
+          "ENVIRONMENT": "qa"
+        }
+      }
+    }
+  }
 }
