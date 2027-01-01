@@ -1,0 +1,25 @@
+name: EVA QA Static Checks
+
+on:
+  push:
+    branches:
+      - qa/reference-desktop-shell-20261230
+  pull_request:
+    branches:
+      - qa/global-launch-completion-20261228
+
+permissions:
+  contents: read
+
+jobs:
+  static-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run static QA
+        run: node scripts/static-qa.mjs
