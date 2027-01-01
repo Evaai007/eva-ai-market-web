@@ -1,0 +1,113 @@
+/* EVA AI MARKET — approved dark global marketplace reference.
+   Homepage-only visual layer. Keeps existing catalog/API/auth/checkout behavior intact. */
+:root{
+  --eva-bg:#050b1b;--eva-panel:#0d1832;--eva-panel-2:#101f40;--eva-line:#1b315d;
+  --eva-text:#f5f8ff;--eva-muted:#a8b8d8;--eva-blue:#087bff;--eva-cyan:#16c8ff;
+}
+body.eva-homepage{background:radial-gradient(ellipse at 55% 0%,#0b1b42 0%,#050b1b 48%,#030817 100%)!important;color:var(--eva-text)!important;min-height:100vh}
+body.eva-homepage .app{position:relative;background:transparent!important;color:var(--eva-text)!important;box-shadow:none!important;border-color:var(--eva-line)!important}
+body.eva-homepage .app header{border-bottom:1px solid rgba(44,77,137,.42);background:rgba(5,12,29,.94)}
+body.eva-homepage .brand,body.eva-homepage .brand b{color:#f7faff!important}
+body.eva-homepage .brand small{color:#b3c3e2!important}
+body.eva-homepage .eva-secondary-slogan{color:#20aaff!important}
+body.eva-homepage .search{background:#101d3b!important;border:1px solid #1c3568!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important}
+body.eva-homepage .search input{color:#f5f8ff!important}
+body.eva-homepage .search input::placeholder{color:#9aadd1!important}
+body.eva-homepage .search svg{stroke:#b7c9ed!important}
+body.eva-homepage .hero{background:#07142e!important;border:1px solid #1c3a75!important;box-shadow:0 14px 36px rgba(0,67,180,.17)!important}
+body.eva-homepage .hero img{filter:brightness(.82) saturate(1.22) contrast(1.05)}
+body.eva-homepage .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,10,27,.28),transparent 56%),linear-gradient(0deg,rgba(2,9,25,.16),transparent 42%)}
+body.eva-homepage .categories{display:none!important}
+body.eva-homepage .section{color:var(--eva-text)!important}
+body.eva-homepage .section-head h2{color:#f7f9ff!important}
+body.eva-homepage .section-head p,body.eva-homepage .section-head a{color:#8ea7d4!important}
+body.eva-homepage .product{background:linear-gradient(155deg,#111f40,#0b1530)!important;border:1px solid #203966!important;color:#f4f7ff!important;box-shadow:0 12px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)!important}
+body.eva-homepage .product h3{color:#f7f9ff!important}
+body.eva-homepage .desc{color:#b0bfdd!important}
+body.eva-homepage .price{color:#ffdf78!important}
+body.eva-homepage .price-label{color:#a9badb!important}
+body.eva-homepage .plogo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+body.eva-homepage .buy{background:linear-gradient(180deg,#078cff,#075de8)!important;box-shadow:0 4px 0 #0646b5,0 9px 20px rgba(0,100,255,.23),inset 0 1px 0 rgba(255,255,255,.25)!important}
+body.eva-homepage .badge{background:#f8b92f!important;color:#1a2030!important}
+body.eva-homepage .enterprise{display:block!important;position:relative;background:radial-gradient(ellipse at 80% 45%,rgba(153,50,255,.34),transparent 42%),linear-gradient(110deg,#211044,#31134e 55%,#160e37)!important;border:1px solid #56317c!important;box-shadow:0 14px 30px rgba(0,0,0,.28)!important}
+body.eva-homepage .enterprise h3{color:#ffd65a!important;font-size:clamp(19px,2vw,25px)!important}
+body.eva-homepage .enterprise .pill{background:#f6bd31!important;color:#24152f!important}
+body.eva-homepage .enterprise p,body.eva-homepage .benefits{color:#f0e8ff!important}
+body.eva-homepage .building{opacity:.22!important}
+body.eva-homepage .consult{background:linear-gradient(180deg,#ffd85d,#f3a900)!important;color:#21172b!important;box-shadow:0 4px 0 #b77b00,0 9px 20px rgba(255,182,0,.18)!important}
+body.eva-homepage .features{display:grid!important}
+body.eva-homepage .feature{background:linear-gradient(145deg,#101f40,#0c1731)!important;border:1px solid #203966!important;color:#f5f8ff!important;box-shadow:none!important}
+body.eva-homepage .feature b{color:#f5f8ff!important}
+body.eva-homepage .feature small{color:#a9badb!important}
+body.eva-homepage .telegram{background:linear-gradient(100deg,#0e2044,#10284f)!important;border:1px solid #203d70!important;color:#f5f8ff!important}
+body.eva-homepage .telegram b{color:#f5f8ff!important}
+body.eva-homepage .telegram small{color:#b0c0df!important}
+body.eva-homepage .telegram a{background:#087bff!important;color:white!important}
+body.eva-homepage .bottom{background:rgba(5,12,29,.96)!important;border-color:#1a315b!important;box-shadow:0 -8px 24px rgba(0,0,0,.24)!important}
+body.eva-homepage .bottom a{color:#94a8ce!important}
+body.eva-homepage .bottom a.active{color:#20aaff!important}
+body.eva-homepage .iconbtn{color:#dce8ff!important}
+body.eva-homepage .notice{background:#101e3c!important;border-color:#203966!important;color:#b9c8e4!important}
+body.eva-homepage .eva-desktop-left,body.eva-homepage .eva-desktop-right{color:#f5f8ff!important}
+body.eva-homepage .eva-rail-brand{color:#f5f8ff!important}
+body.eva-homepage .eva-desktop-left nav a{color:#c1cfee!important}
+body.eva-homepage .eva-desktop-left nav a.is-active,body.eva-homepage .eva-desktop-left nav a:hover{background:linear-gradient(100deg,#087bff,#073c9e)!important;color:white!important;box-shadow:0 8px 18px rgba(0,95,255,.22)}
+body.eva-homepage .eva-rail-vip,body.eva-homepage .eva-rail-contact,body.eva-homepage .eva-wallet-card,body.eva-homepage .eva-quick-card,body.eva-homepage .eva-right-vip{background:linear-gradient(155deg,#111f40,#0b1530)!important;border-color:#203966!important;color:#f5f8ff!important;box-shadow:0 12px 28px rgba(0,0,0,.2)!important}
+body.eva-homepage .eva-rail-contact span,body.eva-homepage .eva-quick-card a,body.eva-homepage .eva-right-vip span{color:#afbfde!important}
+body.eva-homepage .eva-rail-vip strong,body.eva-homepage .eva-right-vip strong{background:linear-gradient(180deg,#ffd85d,#f2a900)!important;color:#20172b!important}
+body.eva-homepage .eva-wallet-card{background:linear-gradient(145deg,#102b61,#101b3a)!important}
+body.eva-homepage .eva-wallet-card strong{background:#087bff!important;color:white!important}
+body.eva-homepage .eva-quick-card a{border-color:#20345c!important}
+@media(min-width:760px){
+ body.eva-homepage{background:#040a19!important}
+ body.eva-homepage .app{border-color:#1b315d!important;background:#050c1d!important}
+ body.eva-homepage .app header{max-width:none!important;position:relative;min-height:86px;padding:18px 24px!important}
+ body.eva-homepage .app header .brand{max-width:245px}
+ body.eva-homepage .app .search{position:absolute;left:28%;top:18px;width:48%!important;max-width:540px;height:48px!important;margin:0!important}
+ body.eva-homepage .app .hero{margin:0 20px 20px!important}
+ body.eva-homepage .app .section{padding-bottom:24px!important}
+ body.eva-homepage .app .products{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.eva-homepage .app .product{height:auto!important;min-height:250px!important}
+ body.eva-homepage .app .enterprise{width:calc(100% - 40px)!important;margin:0 20px 16px!important;height:132px!important;padding:18px 22px!important}
+ body.eva-homepage .app .features{width:calc(100% - 40px)!important;margin:0 20px 16px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ body.eva-homepage .app .telegram{width:calc(100% - 40px)!important;margin:0 20px 18px!important}
+}
+@media(min-width:1180px){
+ body.eva-homepage{grid-template-columns:220px minmax(620px,1fr) 250px!important;gap:16px!important;padding:14px 16px!important;background:radial-gradient(ellipse at 48% 0%,#0b1a3b,#030817 68%)!important}
+ body.eva-homepage>main.app{background:#050c1d!important;border-color:#1b315d!important;border-radius:20px!important}
+ body.eva-homepage>.eva-desktop-left{padding:12px 0!important}
+ body.eva-homepage>.eva-desktop-right{padding-top:12px!important}
+ body.eva-homepage>main.app .app .search{left:28%;width:48%!important}
+ body.eva-homepage>main.app .products{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.eva-homepage>main.app .product{min-height:242px!important}
+ body.eva-homepage>.eva-desktop-left nav a{padding:13px 14px!important}
+}
+@media(min-width:1450px){
+ body.eva-homepage{max-width:1800px!important;grid-template-columns:220px minmax(720px,1fr) 280px!important;gap:20px!important;padding:18px 20px!important}
+ body.eva-homepage>main.app .products{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:759px){
+ body.eva-homepage{background:#040a19!important}
+ body.eva-homepage .app{max-width:430px!important;min-height:100svh;background:#050c1d!important;padding-bottom:86px!important}
+ body.eva-homepage .app header{background:#050c1d!important}
+ body.eva-homepage .app .search{margin:0 15px 12px!important}
+ body.eva-homepage .app .hero{margin:0 12px 14px!important;border-radius:14px!important}
+ body.eva-homepage .app .section{padding:0 12px 92px!important}
+ body.eva-homepage .app .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ body.eva-homepage .app .product{height:190px!important;min-height:190px!important;padding:12px!important}
+ body.eva-homepage .app .plogo{width:52px;height:52px}
+ body.eva-homepage .app .enterprise{height:120px!important;margin:0 12px 14px!important;padding:14px!important}
+ body.eva-homepage .app .enterprise h3{font-size:17px!important}
+ body.eva-homepage .app .enterprise p{font-size:10px!important}
+ body.eva-homepage .app .benefits{display:none!important}
+ body.eva-homepage .app .consult{height:34px!important;right:12px!important;bottom:12px!important;font-size:10px!important}
+ body.eva-homepage .app .features{margin:0 12px 14px!important;gap:6px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.eva-homepage .app .feature{padding:10px 6px!important}
+ body.eva-homepage .app .feature b{font-size:10px!important}
+ body.eva-homepage .app .feature small{font-size:8px!important}
+ body.eva-homepage .app .telegram{margin:0 12px 16px!important;padding:9px!important}
+ body.eva-homepage .app .telegram b{font-size:11px!important}
+ body.eva-homepage .app .telegram small{font-size:8px!important}
+ body.eva-homepage .app .telegram a{font-size:9px!important;padding:8px!important}
+ body.eva-homepage .bottom{max-width:430px!important}
+}
