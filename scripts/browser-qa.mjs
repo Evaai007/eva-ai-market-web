@@ -40,12 +40,21 @@ async function checkViewport(page, width, height, name) {
       documentWidth: document.documentElement.scrollWidth,
       appWidth: app?.getBoundingClientRect().width || 0,
       title: document.title,
-      brand: document.querySelector(".brand")?.innerText || ""
+      brand: document.querySelector(".brand")?.innerText || "",
+      leftRailVisible: getComputedStyle(document.querySelector(".eva-desktop-left") || document.body).display !== "none" && Boolean(document.querySelector(".eva-desktop-left")?.getClientRects().length),
+      rightRailVisible: getComputedStyle(document.querySelector(".eva-desktop-right") || document.body).display !== "none" && Boolean(document.querySelector(".eva-desktop-right")?.getClientRects().length)
     };
   });
   assert.ok(metrics.appWidth > 0, "Homepage app shell is visible");
   assert.ok(metrics.documentWidth <= width + 2, `Horizontal overflow at ${width}px: ${metrics.documentWidth}px`);
-  if (width >= 1024) assert.ok(metrics.appWidth > 430, "Desktop layout expands beyond the mobile canvas");
+  if (width >= 1180) {
+    assert.ok(metrics.appWidth > 430, "Desktop layout expands beyond the mobile canvas");
+    assert.equal(metrics.leftRailVisible, true, "Desktop left navigation rail is visible");
+    assert.equal(metrics.rightRailVisible, true, "Desktop wallet and quick-access rail is visible");
+  } else {
+    assert.equal(metrics.leftRailVisible, false, "Desktop left rail stays hidden on mobile/tablet widths");
+    assert.equal(metrics.rightRailVisible, false, "Desktop right rail stays hidden on mobile/tablet widths");
+  }
   await page.screenshot({ path: path.join(evidenceDir, `${name}.png`), fullPage: true });
   console.log(`PASS viewport ${width}x${height}: ${JSON.stringify(metrics)}`);
 }
@@ -139,6 +148,15 @@ try {
   }));
   assert.ok(authFields.email && authFields.password, "Login page exposes email and password fields");
   console.log("PASS login form fields");
+
+  await page.goto(baseUrl + "/signup.html", { waitUntil: "domcontentloaded" });
+  const signupFields = await page.evaluate(() => ({
+    email: Boolean(document.querySelector('input[type="email"]')),
+    password: Boolean(document.querySelector('input[type="password"]')),
+    submit: Boolean(document.querySelector('#form button[type="submit"]'))
+  }));
+  assert.ok(signupFields.email && signupFields.password && signupFields.submit, "Signup form exposes email, password, and submit controls");
+  console.log("PASS signup form fields; no account was created");
 
   const directProduct = await page.evaluate(async () => {
     const response = await fetch("/api/store", { cache: "no-store" });
