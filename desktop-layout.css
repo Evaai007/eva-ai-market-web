@@ -30,39 +30,39 @@
 
 /* EVA AI MARKET homepage desktop overrides (loaded after legacy reference styles). */
 @media (min-width: 760px) {
-  body:not([data-page]) { justify-content: center !important; background: #eaf1f8 !important; }
-  body:not([data-page]) .app { width: 100% !important; max-width: 1200px !important; margin: 0 auto !important; padding-bottom: 104px !important; box-shadow: 0 0 54px rgba(30,88,150,.10) !important; }
-  body:not([data-page]) header { max-width: 1160px !important; margin: 0 auto !important; padding: 24px 34px 18px !important; }
-  body:not([data-page]) .brand b { font-size: 28px !important; }
-  body:not([data-page]) .brand small { font-size: 12px !important; }
-  body:not([data-page]) .search { width: min(680px,calc(100% - 68px)) !important; height: 58px !important; margin: 12px auto 24px !important; border-radius: 29px !important; }
-  body:not([data-page]) .hero { margin: 0 30px 26px !important; max-height: 430px !important; aspect-ratio: 2.37 !important; border-radius: 22px !important; }
-  body:not([data-page]) .categories { max-width: 1140px !important; margin: 0 auto !important; padding: 8px 30px 30px !important; grid-template-columns: repeat(5,minmax(0,1fr)) !important; gap: 18px !important; }
-  body:not([data-page]) .cat { font-size: 13px !important; }
-  body:not([data-page]) .ci { width: 62px !important; height: 62px !important; border-radius: 20px !important; }
-  body:not([data-page]) .section { max-width: 1140px !important; margin: 0 auto !important; padding: 0 30px 30px !important; }
-  body:not([data-page]) .section-head { margin-bottom: 18px !important; }
-  body:not([data-page]) .section-head h2 { font-size: 28px !important; }
-  body:not([data-page]) .section-head p { display: block !important; font-size: 12px !important; }
-  body:not([data-page]) .products { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 16px !important; }
-  body:not([data-page]) .product { min-height: 282px !important; height: auto !important; padding: 18px 16px 16px !important; border-radius: 22px !important; }
-  body:not([data-page]) .product .badge, body:not([data-page]) .product .desc, body:not([data-page]) .product .price-label { display: block !important; }
-  body:not([data-page]) .plogo { width: 68px !important; height: 68px !important; margin-bottom: 12px !important; }
-  body:not([data-page]) .product h3 { font-size: 15px !important; min-height: 38px !important; white-space: normal !important; }
-  body:not([data-page]) .product h3:after { content: none !important; }
-  body:not([data-page]) .desc { font-size: 12px !important; min-height: 48px !important; }
-  body:not([data-page]) .price { font-size: 21px !important; margin: 9px 0 6px !important; }
-  body:not([data-page]) .buy { height: 42px !important; font-size: 13px !important; }
-  body:not([data-page]) .enterprise { display: block !important; width: calc(100% - 60px) !important; max-width: 1140px !important; height: 178px !important; margin: 8px auto 18px !important; padding: 25px 28px !important; }
-  body:not([data-page]) .features { display: grid !important; width: calc(100% - 60px) !important; max-width: 1140px !important; margin: 0 auto 18px !important; gap: 14px !important; }
-  body:not([data-page]) .telegram { display: flex !important; width: calc(100% - 60px) !important; max-width: 1140px !important; margin: 0 auto 22px !important; padding: 14px 18px !important; }
-  body:not([data-page]) .bottom { max-width: 1200px !important; height: 82px !important; padding-bottom: 0 !important; }
-  body:not([data-page]) .bottom a { font-size: 12px !important; gap: 6px !important; }
-  body:not([data-page]) .bottom svg { width: 25px !important; height: 25px !important; }
+  body.eva-homepage { justify-content: center !important; background: #eaf1f8 !important; }
+  body.eva-homepage .app { width: 100% !important; max-width: 1200px !important; margin: 0 auto !important; padding-bottom: 104px !important; box-shadow: 0 0 54px rgba(30,88,150,.10) !important; }
+  body.eva-homepage header { max-width: 1160px !important; margin: 0 auto !important; padding: 24px 34px 18px !important; }
+  body.eva-homepage .brand b { font-size: 28px !important; }
+  body.eva-homepage .brand small { font-size: 12px !important; }
+  body.eva-homepage .search { width: min(680px,calc(100% - 68px)) !important; height: 58px !important; margin: 12px auto 24px !important; border-radius: 29px !important; }
+  body.eva-homepage .hero { margin: 0 30px 26px !important; max-height: 430px !important; aspect-ratio: 2.37 !important; border-radius: 22px !important; }
+  body.eva-homepage .categories { max-width: 1140px !important; margin: 0 auto !important; padding: 8px 30px 30px !important; grid-template-columns: repeat(5,minmax(0,1fr)) !important; gap: 18px !important; }
+  body.eva-homepage .cat { font-size: 13px !important; }
+  body.eva-homepage .ci { width: 62px !important; height: 62px !important; border-radius: 20px !important; }
+  body.eva-homepage .section { max-width: 1140px !important; margin: 0 auto !important; padding: 0 30px 30px !important; }
+  body.eva-homepage .section-head { margin-bottom: 18px !important; }
+  body.eva-homepage .section-head h2 { font-size: 28px !important; }
+  body.eva-homepage .section-head p { display: block !important; font-size: 12px !important; }
+  body.eva-homepage .products { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 16px !important; }
+  body.eva-homepage .product { min-height: 282px !important; height: auto !important; padding: 18px 16px 16px !important; border-radius: 22px !important; }
+  body.eva-homepage .product .badge, body.eva-homepage .product .desc, body.eva-homepage .product .price-label { display: block !important; }
+  body.eva-homepage .plogo { width: 68px !important; height: 68px !important; margin-bottom: 12px !important; }
+  body.eva-homepage .product h3 { font-size: 15px !important; min-height: 38px !important; white-space: normal !important; }
+  body.eva-homepage .product h3:after { content: none !important; }
+  body.eva-homepage .desc { font-size: 12px !important; min-height: 48px !important; }
+  body.eva-homepage .price { font-size: 21px !important; margin: 9px 0 6px !important; }
+  body.eva-homepage .buy { height: 42px !important; font-size: 13px !important; }
+  body.eva-homepage .enterprise { display: block !important; width: calc(100% - 60px) !important; max-width: 1140px !important; height: 178px !important; margin: 8px auto 18px !important; padding: 25px 28px !important; }
+  body.eva-homepage .features { display: grid !important; width: calc(100% - 60px) !important; max-width: 1140px !important; margin: 0 auto 18px !important; gap: 14px !important; }
+  body.eva-homepage .telegram { display: flex !important; width: calc(100% - 60px) !important; max-width: 1140px !important; margin: 0 auto 22px !important; padding: 14px 18px !important; }
+  body.eva-homepage .bottom { max-width: 1200px !important; height: 82px !important; padding-bottom: 0 !important; }
+  body.eva-homepage .bottom a { font-size: 12px !important; gap: 6px !important; }
+  body.eva-homepage .bottom svg { width: 25px !important; height: 25px !important; }
 }
 @media (min-width: 1024px) {
-  body:not([data-page]) .categories { grid-template-columns: repeat(10,minmax(0,1fr)) !important; gap: 12px !important; }
-  body:not([data-page]) .products { grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 18px !important; }
+  body.eva-homepage .categories { grid-template-columns: repeat(10,minmax(0,1fr)) !important; gap: 12px !important; }
+  body.eva-homepage .products { grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 18px !important; }
 }
 
 /* Explicit overrides for legacy page-specific 430px caps. */
@@ -73,37 +73,37 @@
   body.reference-deposit .app,
   body.reference-orders .app,
   body.reference-profile .app { max-width: 960px !important; }
-  body:not([data-page]) #eva-language-control { right: max(18px,calc((100vw - 1200px)/2 + 18px)) !important; bottom: 96px !important; }
+  body.eva-homepage #eva-language-control { right: max(18px,calc((100vw - 1200px)/2 + 18px)) !important; bottom: 96px !important; }
   #eva-language-control { bottom: 96px !important; }
 }
 
 /* Wide desktop storefront: three-column shell with real homepage rail markup. */
 .eva-desktop-left,.eva-desktop-right{display:none}
 @media(min-width:1180px){
- body:not([data-page]){
+ body.eva-homepage{
   display:grid!important;
   grid-template-columns:220px minmax(620px,1fr) 250px;
   gap:16px;align-items:start;justify-content:stretch!important;
   width:100%;max-width:1600px;margin:0 auto!important;
   padding:14px 16px;background:#f4f7fc!important;
  }
- body:not([data-page])>.eva-desktop-left{display:flex;grid-column:1;grid-row:1}
- body:not([data-page])>main.app{grid-column:2;grid-row:1;width:100%!important;max-width:none!important;min-width:0;margin:0!important;padding:0 0 36px!important;border:1px solid #e5ebf4;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(31,76,132,.07)!important}
- body:not([data-page])>.eva-desktop-right{display:flex;grid-column:3;grid-row:1}
- body:not([data-page])>.bottom{display:none!important}
- body:not([data-page])>main.app header{padding:18px 24px 14px!important;max-width:none!important}
- body:not([data-page])>main.app .search{width:calc(100% - 48px)!important;margin:0 24px 18px!important;height:48px!important}
- body:not([data-page])>main.app .hero{margin:0 20px 20px!important;aspect-ratio:2.37!important;max-height:none!important}
- body:not([data-page])>main.app .categories,body:not([data-page])>main.app .section{max-width:none!important;padding-left:20px!important;padding-right:20px!important}
- body:not([data-page])>main.app .categories{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}
- body:not([data-page])>main.app .products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
- body:not([data-page])>main.app .product{height:auto!important;min-height:250px!important;padding:15px 12px!important}
- body:not([data-page])>main.app .product .badge,body:not([data-page])>main.app .product .desc,body:not([data-page])>main.app .product .price-label{display:block!important}
- body:not([data-page])>main.app .product h3{white-space:normal!important}
- body:not([data-page])>main.app .product h3:after{content:none!important}
- body:not([data-page])>main.app .enterprise,body:not([data-page])>main.app .features,body:not([data-page])>main.app .telegram{display:flex!important;width:calc(100% - 40px)!important;max-width:none!important;margin-left:20px!important;margin-right:20px!important}
- body:not([data-page])>main.app .features{display:grid!important}
- body:not([data-page])>main.app .enterprise{display:block!important}
+ body.eva-homepage>.eva-desktop-left{display:flex;grid-column:1;grid-row:1}
+ body.eva-homepage>main.app{grid-column:2;grid-row:1;width:100%!important;max-width:none!important;min-width:0;margin:0!important;padding:0 0 36px!important;border:1px solid #e5ebf4;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(31,76,132,.07)!important}
+ body.eva-homepage>.eva-desktop-right{display:flex;grid-column:3;grid-row:1}
+ body.eva-homepage>.bottom{display:none!important}
+ body.eva-homepage>main.app header{padding:18px 24px 14px!important;max-width:none!important}
+ body.eva-homepage>main.app .search{width:calc(100% - 48px)!important;margin:0 24px 18px!important;height:48px!important}
+ body.eva-homepage>main.app .hero{margin:0 20px 20px!important;aspect-ratio:2.37!important;max-height:none!important}
+ body.eva-homepage>main.app .categories,body.eva-homepage>main.app .section{max-width:none!important;padding-left:20px!important;padding-right:20px!important}
+ body.eva-homepage>main.app .categories{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}
+ body.eva-homepage>main.app .products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+ body.eva-homepage>main.app .product{height:auto!important;min-height:250px!important;padding:15px 12px!important}
+ body.eva-homepage>main.app .product .badge,body.eva-homepage>main.app .product .desc,body.eva-homepage>main.app .product .price-label{display:block!important}
+ body.eva-homepage>main.app .product h3{white-space:normal!important}
+ body.eva-homepage>main.app .product h3:after{content:none!important}
+ body.eva-homepage>main.app .enterprise,body.eva-homepage>main.app .features,body.eva-homepage>main.app .telegram{display:flex!important;width:calc(100% - 40px)!important;max-width:none!important;margin-left:20px!important;margin-right:20px!important}
+ body.eva-homepage>main.app .features{display:grid!important}
+ body.eva-homepage>main.app .enterprise{display:block!important}
  .eva-desktop-left,.eva-desktop-right{flex-direction:column;gap:16px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
  .eva-desktop-left{padding:12px 0}.eva-desktop-right{padding-top:12px}
  .eva-rail-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#0b2148;font-size:17px;font-weight:950;padding:4px 12px 20px}
