@@ -40,4 +40,5 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          # Wrangler preview is the documented branch/PR Preview deployment command.
           npx --yes wrangler@4.135.0 preview --env qa --name qa-reference-desktop-shell-20261230
