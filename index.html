@@ -160,6 +160,18 @@ header{padding:calc(16px + env(safe-area-inset-top)) 19px 11px;display:flex;alig
 .eva-page-brand img{width:40px;height:40px;object-fit:contain}
 </style></head>
 <body>
+<aside class="eva-desktop-left" aria-label="Main navigation">
+  <a class="eva-rail-brand" href="/"><img src="/assets/eva-official-logo.svg" alt="">EVA AI MARKET</a>
+  <nav>
+    <a class="is-active" href="/">⌂ <span>Home</span></a>
+    <a href="/categories.html">▦ <span>Categories</span></a>
+    <a href="/products.html">◫ <span>Products</span></a>
+    <a href="/orders.html">▤ <span>Orders</span></a>
+    <a href="/profile.html">◉ <span>My Account</span></a>
+  </nav>
+  <a class="eva-rail-vip" href="https://t.me/eva007_8"><b>VIP MEMBERSHIP</b><span>Priority assistance and tailored AI solutions</span><strong>Contact Sales →</strong></a>
+  <a class="eva-rail-contact" href="https://t.me/evaaimarketshop"><b>Community Support</b><span>Join EVA AI MARKET on Telegram</span><small>● Community available</small></a>
+</aside>
 <main class="app">
 <header>
 <a class="brand" href="/">
@@ -190,6 +202,11 @@ header{padding:calc(16px + env(safe-area-inset-top)) 19px 11px;display:flex;alig
 <section class="features"><div class="feature"><div class="fi"><svg viewBox="0 0 32 32"><path d="M16 3l10 4v7c0 7-4 12-10 15C10 26 6 21 6 14V7z" fill="#218cff"/><path d="M11 16l3 3 7-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div><b>Secure checkout</b><small>Clear product information</small></div><div class="feature"><div class="fi"><svg viewBox="0 0 32 32"><path d="M18 2L7 18h8l-1 12 11-17h-8z" fill="#ffbd13"/></svg></div><b>Fast fulfillment</b><small>Order status and delivery updates</small></div><div class="feature"><div class="fi"><svg viewBox="0 0 32 32"><path d="M6 17v-2a10 10 0 0120 0v2" fill="none" stroke="#147cf0" stroke-width="3"/><rect x="3" y="16" width="6" height="10" rx="3" fill="#42a9ff"/><rect x="23" y="16" width="6" height="10" rx="3" fill="#147cf0"/><path d="M23 26c-2 3-5 3-8 3" fill="none" stroke="#147cf0" stroke-width="2"/></svg></div><b>Customer support</b><small>Help when you need it</small></div><div class="feature"><div class="fi"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="#1688ff" stroke-width="2.5"/><path d="M3 16h26M16 3c5 5 5 21 0 26M16 3c-5 5-5 21 0 26" fill="none" stroke="#1688ff" stroke-width="2"/></svg></div><b>Global access</b><small>Designed for worldwide customers</small></div></section>
 <section class="telegram"><div class="tg"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M27.7 5.1L3.9 14.3c-1.6.6-1.6 1.5-.3 1.9l6.1 1.9 2.3 7.1c.3.8.1 1.1.9 1.1.6 0 .9-.3 1.2-.6l3-2.9 6.2 4.6c1.1.6 2 .3 2.3-1.1l4.1-19.2c.4-1.8-.7-2.7-2-2zM11 17.7l12.9-8.1c.6-.4 1.2-.2.7.2L14 19.4l-.4 4.2z"/></svg></div><div><b>Join the EVA AI MARKET community</b><small>Product updates · Service news · Tutorials · Customer support</small></div><a href="https://t.me/evaaimarketshop">Join Community →</a></section>
 </main>
+<aside class="eva-desktop-right" aria-label="Account shortcuts">
+  <a class="eva-wallet-card" href="/dashboard.html"><span>My Wallet</span><b>Manage balance and account activity</b><strong>Open Dashboard →</strong></a>
+  <div class="eva-quick-card"><h3>Quick Access</h3><a href="/products.html"><span>Browse products</span><b>→</b></a><a href="/orders.html"><span>Track orders</span><b>→</b></a><a href="/profile.html"><span>Account settings</span><b>→</b></a><a href="/dashboard.html"><span>Wallet & dashboard</span><b>→</b></a></div>
+  <a class="eva-right-vip" href="https://t.me/eva007_8"><div>✦</div><b>VIP Service</b><span>Bulk buyers and business support</span><strong>Contact us →</strong></a>
+</aside>
 <nav class="bottom">
 <a class="active" href="/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
 <a href="/categories.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Categories</a>
@@ -213,7 +230,7 @@ const realIds=['chatgpt-plus','claude-pro','google-ai-pro','kiro-pro','aws-8','s
 const real=Object.fromEntries(realIds.map(id=>[id,all.find(p=>p.id===id)]));
 const list=realIds.map(id=>real[id]).filter(Boolean);
 const root=document.getElementById('homeProducts');
-root.innerHTML=list.map((p,i)=>{const [ic,cl]=brand(p);const title=p.id==='gemini-ultra-5x'?'Gemini Ultra':p.id==='aws-8'?'AWS 云服务':p.id==='google-ai-pro'?'Google Cloud':p.name;const price=p.placeholder||contactOnly?'Contact for Price':'US$ '+Number(p.price_usd||0).toFixed(1);const contactOnly=['contact','reference'].includes(String(p.purchase_mode||'balance').toLowerCase());const unavailable=!contactOnly&&(p.unlimited_stock!==true&&Number(p.stock)<=0);const action=p.placeholder||contactOnly?'联系咨询 →':(unavailable?'暂时缺货':'立即购买 →');return '<article class="product"><span class="badge">'+(i===1?'推荐':'热门')+'</span><div class="plogo '+cl+'">'+ic+'</div><h3>'+esc(title)+'</h3><div class="desc">'+esc(p.subtitle||p.category||'优质 AI 服务')+'</div><div class="price">'+price+'</div><div class="price-label">'+esc(p.official_price_label||'月度方案')+'</div><button class="buy" data-id="'+esc(p.id)+'" '+((p.unlimited_stock===true?false:Number(p.stock)<=0)&&!p.placeholder?'disabled':'')+'>'+action+'</button></article>'}).join('');
+root.innerHTML=list.map((p,i)=>{const [ic,cl]=brand(p);const title=p.id==='gemini-ultra-5x'?'Gemini Ultra':p.id==='aws-8'?'AWS 云服务':p.id==='google-ai-pro'?'Google Cloud':p.name;const contactOnly=['contact','reference'].includes(String(p.purchase_mode||'balance').toLowerCase());const unavailable=!contactOnly&&!p.placeholder&&p.unlimited_stock!==true&&Number(p.stock)<=0;const price=p.placeholder||contactOnly?'Contact for Price':'US$ '+Number(p.price_usd||0).toFixed(1);const action=p.placeholder||contactOnly?'联系咨询 →':(unavailable?'暂时缺货':'立即购买 →');return '<article class="product"><span class="badge">'+(i===1?'推荐':'热门')+'</span><div class="plogo '+cl+'">'+ic+'</div><h3>'+esc(title)+'</h3><div class="desc">'+esc(p.subtitle||p.category||'优质 AI 服务')+'</div><div class="price">'+price+'</div><div class="price-label">'+esc(p.official_price_label||'月度方案')+'</div><button class="buy" data-id="'+esc(p.id)+'" '+(unavailable?'disabled':'')+'>'+action+'</button></article>'}).join('');
 root.querySelectorAll('.buy').forEach(btn=>btn.onclick=()=>{if(btn.dataset.id==='midjourney-placeholder'){location.href='https://t.me/EVADigitalMarket_1';return}const p=all.find(x=>String(x.id)===String(btn.dataset.id));if(!p)return;if(['contact','reference'].includes(String(p.purchase_mode||'balance').toLowerCase())){location.href='https://t.me/eva007_8?text='+encodeURIComponent('Hello, I want to order '+p.name+'. Please send the current price.');return;}if(p.unlimited_stock!==true&&Number(p.stock)<=0)return;sessionStorage.setItem('eva-checkout-product',JSON.stringify(p));location.href='/product.html?id='+encodeURIComponent(btn.dataset.id)});
 }).catch(e=>document.getElementById('homeProducts').innerHTML='<div class="notice">'+esc(e.message)+'</div>');
 document.getElementById('homeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')location.href='/products.html?q='+encodeURIComponent(e.target.value||'')});
