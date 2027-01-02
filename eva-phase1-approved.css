@@ -1,0 +1,64 @@
+/* EVA AI MARKET — Phase 1 approved design system (graphite / cyan / indigo / VIP gold).
+   Loaded last on index, products, product and login pages. Restyles existing markup only;
+   no layout IDs, classes or behaviour are removed. */
+:root{
+  --p1-void:#03050a;--p1-bg:#070b14;--p1-surface:#0a0f1b;--p1-card:#0d1322;
+  --p1-line:rgba(148,163,184,.14);--p1-ink:#e6edf7;--p1-ink-2:#cbd5e1;--p1-muted:#7c8aa5;
+  --p1-cyan:#22d3ee;--p1-indigo:#6366f1;--p1-gold:#fcd34d;--p1-gold-2:#f59e0b;
+  --p1-grad:linear-gradient(135deg,#22d3ee,#6366f1);
+}
+body.eva-phase1{background:var(--p1-void)!important;color:var(--p1-ink)!important;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif!important}
+body.eva-phase1 .app{background:var(--p1-bg)!important;color:var(--p1-ink)!important;border-color:var(--p1-line)!important;box-shadow:none!important}
+body.eva-phase1 .app header{background:rgba(10,15,27,.94)!important;border-bottom:1px solid var(--p1-line)!important}
+body.eva-phase1 .brand,body.eva-phase1 .brand b{color:var(--p1-ink)!important}
+body.eva-phase1 .brand small{color:var(--p1-muted)!important}
+body.eva-phase1 .eva-secondary-slogan{color:var(--p1-cyan)!important}
+body.eva-phase1 .iconbtn{color:var(--p1-ink-2)!important;background:var(--p1-card)!important;border:1px solid var(--p1-line)!important;border-radius:999px!important}
+body.eva-phase1 .dot{box-shadow:0 0 0 2px var(--p1-surface)!important}
+
+/* Search */
+body.eva-phase1 .search{background:var(--p1-card)!important;border:1px solid var(--p1-line)!important;box-shadow:none!important;border-radius:999px!important}
+body.eva-phase1 .search input{color:var(--p1-ink)!important}
+body.eva-phase1 .search input::placeholder{color:var(--p1-muted)!important}
+body.eva-phase1 .search svg{stroke:var(--p1-muted)!important}
+
+/* Hero — approved hero-glow treatment */
+body.eva-phase1 .hero{background:radial-gradient(circle at 85% 15%,rgba(34,211,238,.22),transparent 50%),radial-gradient(circle at 10% 90%,rgba(99,102,241,.22),transparent 55%),var(--p1-surface)!important;border:1px solid var(--p1-line)!important;box-shadow:0 0 42px rgba(34,211,238,.08)!important;border-radius:16px!important}
+body.eva-phase1 .hero img{filter:saturate(1.05) contrast(1.02)}
+
+/* Categories */
+body.eva-phase1 .cat{color:var(--p1-ink-2)!important}
+body.eva-phase1 .ci{background:var(--p1-card)!important;border:1px solid var(--p1-line)!important;box-shadow:none!important;border-radius:14px!important}
+body.eva-phase1 .ci svg{filter:none!important}
+
+/* Section heads and product cards */
+body.eva-phase1 .section-head h2{color:var(--p1-ink)!important}
+body.eva-phase1 .section-head a{color:var(--p1-cyan)!important}
+body.eva-phase1 .section-head p{color:var(--p1-muted)!important}
+body.eva-phase1 .product{background:var(--p1-card)!important;border:1px solid var(--p1-line)!important;box-shadow:none!important;border-radius:14px!important;color:var(--p1-ink)!important}
+body.eva-phase1 .product h3{color:var(--p1-ink)!important}
+body.eva-phase1 .desc,body.eva-phase1 .price-label{color:var(--p1-muted)!important}
+body.eva-phase1 .price{color:var(--p1-ink)!important}
+body.eva-phase1 .badge{background:rgba(34,211,238,.12)!important;color:var(--p1-cyan)!important;border:1px solid rgba(34,211,238,.25)!important;border-radius:6px!important;font-family:ui-monospace,Menlo,monospace!important;letter-spacing:.06em!important}
+body.eva-phase1 .plogo{background:var(--p1-surface)!important;border:1px solid var(--p1-line)!important;box-shadow:none!important}
+body.eva-phase1 .buy{background:var(--p1-grad)!important;color:#04060c!important;box-shadow:none!important;border-radius:10px!important;font-weight:600!important}
+body.eva-phase1 .notice{background:var(--p1-card)!important;border:1px solid var(--p1-line)!important;color:var(--p1-muted)!important}
+
+/* VIP band — gold is reserved for VIP */
+body.eva-phase1 .enterprise,body.eva-phase1 .eva-vip-banner{background:linear-gradient(120deg,rgba(252,211,77,.08),var(--p1-card) 60%)!important;border:1px solid rgba(252,211,77,.28)!important;box-shadow:none!important;color:var(--p1-ink)!important;border-radius:16px!important}
+body.eva-phase1 .enterprise h3{color:var(--p1-gold)!important}
+body.eva-phase1 .consult{background:linear-gradient(135deg,#fcd34d,#f59e0b)!important;color:#1c1405!important;box-shadow:none!important;border-radius:999px!important}
+
+/* Bottom tab bar */
+body.eva-phase1 .bottom{background:rgba(10,15,27,.96)!important;border-top:1px solid var(--p1-line)!important;box-shadow:none!important}
+body.eva-phase1 .bottom a{color:var(--p1-muted)!important}
+body.eva-phase1 .bottom a.active{color:#67e8f9!important}
+
+/* Desktop side rails */
+body.eva-phase1 .eva-desktop-left,body.eva-phase1 .eva-desktop-right{background:var(--p1-surface)!important;border-color:var(--p1-line)!important;color:var(--p1-ink)!important}
+body.eva-phase1 .eva-desktop-left a,body.eva-phase1 .eva-desktop-right a{color:var(--p1-ink-2)!important}
+body.eva-phase1 .eva-quick-card,body.eva-phase1 .eva-wallet-card{background:var(--p1-card)!important;border:1px solid var(--p1-line)!important;color:var(--p1-ink)!important;box-shadow:none!important}
+body.eva-phase1 .eva-desktop-left a.is-active{background:rgba(34,211,238,.1)!important;color:#67e8f9!important}
+
+/* Focus visibility for keyboard users */
+body.eva-phase1 a:focus-visible,body.eva-phase1 button:focus-visible,body.eva-phase1 input:focus-visible{outline:2px solid var(--p1-cyan);outline-offset:2px}
