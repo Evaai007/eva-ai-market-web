@@ -2,220 +2,119 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f8fbff">
-<title>EVA AI MARKET | Built for the Global AI Market</title>
-<style>
-:root{--blue:#1688ff;--navy:#0a2148;--red:#ff3150;--muted:#8b99ae;--line:#e7eef7;--shadow:0 12px 30px rgba(42,103,170,.09)}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#edf5fb;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
-body{display:flex;justify-content:center}.app{width:100%;max-width:430px;min-height:100svh;background:linear-gradient(180deg,#fbfdff,#f4f9fd 74%,#fff);padding-bottom:84px}
-header{padding:calc(16px + env(safe-area-inset-top)) 19px 11px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}.logo{width:44px;height:44px;display:grid;place-items:center}.brand b{display:block;font-size:21px;line-height:1;font-weight:950;letter-spacing:-.03em}.brand small{display:block;margin-top:6px;font-size:10px;color:#8294b0;white-space:nowrap}
-.head-actions{display:flex;gap:15px}.iconbtn{width:31px;height:31px;border:0;background:transparent;display:grid;place-items:center;color:#10264b;padding:0;position:relative}.iconbtn svg{width:27px;height:27px}.dot{position:absolute;right:0;top:0;width:9px;height:9px;border-radius:50%;background:#ff3754;box-shadow:0 0 0 2px white}
-.search{margin:0 18px 15px;height:56px;border-radius:29px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 18px;box-shadow:0 10px 28px rgba(46,105,171,.09),inset 0 0 0 1px #e8eff7}.search svg{width:21px;height:21px}.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px;color:#263c5a}.search input::placeholder{color:#9caac0}.scan{font-size:21px;color:#173558}
-.hero{position:relative;margin:0 14px 18px;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:719/303;background:#eef7ff}.hero img{display:block;width:100%;height:100%;object-fit:cover}.hero-hit{position:absolute;left:5.5%;top:68%;width:30%;height:18%;border-radius:28px}
-.categories{padding:0 16px 19px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center}.cat{text-decoration:none;color:#17243e;font-size:11px;font-weight:800;white-space:nowrap}.ci{width:50px;height:50px;border-radius:17px;margin:0 auto 8px;display:grid;place-items:center;font-size:23px;background:linear-gradient(180deg,#fff,#edf6ff);box-shadow:0 8px 18px rgba(41,103,172,.08),inset 0 1px 0 #fff}.ci span{display:block;line-height:1;font-weight:900}.ci-chat{color:#fff;background:linear-gradient(145deg,#35adff,#176fff)!important}.ci-art{color:#fff;background:linear-gradient(145deg,#ffb04b,#ff8845)!important;font-size:10px}.ci-cloud{color:#fff;background:linear-gradient(145deg,#48baff,#1d8fff)!important}.ci-video{color:#fff;background:linear-gradient(145deg,#ff80bb,#ff4f87)!important}.ci-api{color:#fff;background:linear-gradient(145deg,#528dff,#3964ff)!important;font-size:17px}.ci-more{color:#2fc3d5;background:linear-gradient(145deg,#eefcff,#e9f7ff)!important;font-size:18px}
-.section{padding:0 15px 20px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px}.section-head h2{margin:0;font-size:22px;font-weight:950;letter-spacing:-.03em}.section-head p{margin:5px 0 0;color:#9aa7b9;font-size:10px}.section-head a{text-decoration:none;color:#8c99aa;font-size:11px}.fire{font-size:27px;margin-right:4px}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.product{position:relative;min-width:0;min-height:232px;background:#fff;border:1px solid #edf2f7;border-radius:20px;padding:13px 11px 12px;box-shadow:0 9px 24px rgba(32,87,145,.08);display:flex;flex-direction:column}.badge{position:absolute;right:9px;top:9px;border-radius:7px;padding:4px 7px;background:#fff0f3;color:#ff4560;font-size:9px;font-weight:900}.plogo{width:59px;height:59px;border-radius:15px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(145deg,#f2f8ff,#fff);box-shadow:inset 0 0 0 1px #e9f0f7;font-size:24px;font-weight:950}.openai{background:linear-gradient(145deg,#0da384,#057a67)!important;color:#fff}.claude{background:linear-gradient(145deg,#f49070,#e3694e)!important;color:#fff}.gemini{color:#625dff}.aws{font-size:17px}.google{color:#4285f4}.kiro{background:linear-gradient(145deg,#6457ff,#2f7cff)!important;color:#fff}
-.product h3{margin:0 0 6px;font-size:12px;line-height:1.25;min-height:30px;font-weight:900;overflow:hidden}.desc{font-size:10px;line-height:1.42;color:#74849d;min-height:42px;overflow:hidden}.price{margin:9px 0 6px;color:var(--red);font-size:17px;line-height:1;font-weight:950}.price-label{min-height:25px;color:#ff3554;font-size:9px;line-height:1.3;font-weight:800;overflow:hidden}.buy{margin-top:auto;height:34px;border:0;border-radius:18px;color:#fff;font-size:11px;font-weight:900;background:linear-gradient(180deg,#31afff,#1686ff 58%,#0a73eb);box-shadow:0 5px 0 #0759bf,0 10px 17px rgba(18,126,245,.21),inset 0 2px 0 rgba(255,255,255,.3)}.buy:disabled{opacity:.45}
-.enterprise{margin:2px 15px 14px;height:145px;border-radius:20px;position:relative;overflow:hidden;padding:18px;background:linear-gradient(110deg,#ecf7ff,#f9fcff 53%,#d9eeff);box-shadow:var(--shadow)}.enterprise h3{margin:0;font-size:22px;font-weight:950}.pill{display:inline-block;margin-left:5px;vertical-align:3px;border-radius:6px;padding:3px 7px;color:#fff;background:#2f9cff;font-size:9px}.enterprise p{margin:7px 0 13px;color:#6d819f;font-size:11px}.benefits{display:flex;gap:10px;color:#5f7695;font-size:9px}.buildings{position:absolute;right:62px;bottom:-4px;width:105px;height:126px;opacity:.68}.building{position:absolute;bottom:0;background:linear-gradient(90deg,#a5cceb,#e4f3ff 55%,#7fb3dc);border:1px solid rgba(87,145,194,.32)}.building.one{right:0;width:53px;height:122px}.building.two{right:40px;width:54px;height:92px}.building:before{content:"";position:absolute;inset:8px;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(45,113,170,.17) 9px 11px),repeating-linear-gradient(0deg,transparent 0 10px,rgba(45,113,170,.15) 10px 12px)}.consult{position:absolute;right:14px;bottom:16px;height:37px;padding:0 15px;border-radius:20px;color:#fff;text-decoration:none;display:flex;align-items:center;font-size:11px;font-weight:900;background:linear-gradient(180deg,#31a9ff,#167cff);box-shadow:0 5px 0 #075bc2,0 9px 16px rgba(18,124,242,.2)}
-.features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 15px 14px}.feature{background:#fff;border:1px solid #edf2f8;border-radius:14px;padding:10px 5px;text-align:center;box-shadow:0 7px 18px rgba(33,88,145,.06)}.fi{font-size:21px}.feature b{display:block;font-size:10px;margin-top:2px}.feature small{display:block;color:#98a4b5;font-size:7px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.telegram{margin:0 15px 18px;min-height:64px;border-radius:17px;padding:10px 12px;background:linear-gradient(100deg,#dff2ff,#f9fcff);display:flex;align-items:center;gap:10px;border:1px solid #e3eff9}.tg{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#38bcff,#1594e8);font-size:22px}.telegram b{display:block;font-size:12px}.telegram small{display:block;color:#7f90a8;font-size:8px;margin-top:3px}.telegram a{margin-left:auto;white-space:nowrap;text-decoration:none;color:#1778e9;background:#fff;padding:9px 12px;border-radius:18px;font-size:10px;font-weight:900}
-.bottom{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;height:76px;padding-bottom:env(safe-area-inset-bottom);z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);border-top:1px solid #e7eef7;display:grid;grid-template-columns:repeat(5,1fr)}.bottom a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#7d899d;text-decoration:none;font-size:10px}.bottom .active{color:#1684ff;font-weight:900}.bottom svg{width:22px;height:22px}.count{position:absolute;top:8px;right:21px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#ff344f;color:#fff;font-size:9px;font-weight:900;border:2px solid #fff}
-.notice{grid-column:1/-1;text-align:center;background:#fff;border:1px solid #e5eef8;border-radius:16px;padding:20px;color:#8090a8}
-@media(max-width:370px){header{padding-left:14px;padding-right:14px}.brand b{font-size:18px}.brand small{font-size:9px}.categories{padding-left:9px;padding-right:9px;gap:4px}.ci{width:44px;height:44px}.section{padding-left:10px;padding-right:10px}.products{gap:7px}.product{padding:10px 9px}.product h3{font-size:11px}.price{font-size:15px}}
-@media(min-width:760px){body{background:#e9f1f8}.app{max-width:430px;box-shadow:0 0 45px rgba(30,88,150,.10)}.bottom{max-width:430px}}
-
-/* Homepage mobile master polish */
-@media (min-width:371px) and (max-width:759px){
-  header{padding-left:18px;padding-right:18px}.logo{width:47px;height:47px}.brand b{font-size:22px}.brand small{font-size:10.5px}.head-actions{gap:16px}.iconbtn svg{width:28px;height:28px}
-  .search{height:58px;border-radius:30px;margin-bottom:16px;box-shadow:0 12px 30px rgba(46,105,171,.11),inset 0 0 0 1px #e8eff7}.scan{width:23px!important;height:23px!important}
-  .hero{margin-left:14px;margin-right:14px;margin-bottom:20px;border-radius:22px}.hero img{object-position:center center}
-  .ci{width:52px;height:52px;border-radius:18px}.section-head h2{font-size:23px}.section-head p{font-size:10.5px}.section-head a{font-size:11.5px}
-  .product{min-height:242px;border-radius:20px;padding:13px 11px 12px;box-shadow:0 11px 27px rgba(32,87,145,.11)}.plogo{width:62px;height:62px;border-radius:16px;font-size:26px}.buy{height:36px;border-radius:19px;font-size:11.5px}
-  .enterprise{height:156px;padding:19px 18px;border-radius:21px}.enterprise h3{font-size:23px}.enterprise p{font-size:11.5px}.benefits{max-width:255px;display:grid;grid-template-columns:repeat(2,max-content);gap:8px 12px;font-size:9.5px}.buildings{width:116px;height:136px;right:55px}.building.one{height:132px}.building.two{height:99px}.consult{height:40px;padding:0 17px;font-size:11.5px}
-  .trust{min-height:76px}.telegram{min-height:68px}.bottom{height:78px}.bottom svg{width:23px;height:23px}.bottom a{font-size:10.5px}
-}
-
-/* Homepage final icon and depth polish */
-.categories .ci{background:linear-gradient(145deg,#fff,#edf7ff)!important;box-shadow:0 10px 22px rgba(40,105,175,.13),inset 0 1px 0 #fff!important}.categories .ci svg{width:42px;height:42px;filter:drop-shadow(0 4px 7px rgba(22,105,210,.17))}
-.plogo{overflow:hidden}.plogo svg{width:82%;height:82%;display:block}.plogo.aws svg{width:90%}.plogo.google svg{width:84%}.product{border-color:#e8f0f8;box-shadow:0 12px 28px rgba(35,90,150,.12),inset 0 1px 0 #fff}.buy{box-shadow:0 5px 0 #0759bf,0 11px 19px rgba(18,126,245,.26),inset 0 2px 0 rgba(255,255,255,.42)}
-.enterprise{background:linear-gradient(110deg,#eaf6ff 0%,#fafeff 51%,#d5ecff 100%)}.building{box-shadow:inset -8px 0 18px rgba(44,111,169,.12),0 10px 20px rgba(50,116,175,.1)}.building:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.55),transparent 45%)}.benefits span{white-space:nowrap}.consult{box-shadow:0 5px 0 #075bc2,0 11px 19px rgba(18,124,242,.25),inset 0 2px 0 rgba(255,255,255,.35)}
-.fi{font-size:0}.fi svg{width:31px;height:31px;display:block}.feature{box-shadow:0 9px 22px rgba(34,91,151,.08),inset 0 1px 0 #fff}.telegram{box-shadow:0 10px 24px rgba(34,102,165,.08)}.tg{box-shadow:0 7px 14px rgba(21,148,232,.25)}.bottom{box-shadow:0 -7px 20px rgba(35,86,142,.07)}
-
-/* Reference-match finish: homepage-only */
-@media (min-width:371px) and (max-width:759px){
-  header{padding:calc(17px + env(safe-area-inset-top)) 17px 12px}
-  .brand{gap:11px}.logo{width:51px;height:51px}.brand b{font-size:24px;line-height:1.02;letter-spacing:-.035em}.brand small{margin-top:5px;font-size:11.2px;letter-spacing:.005em}
-  .head-actions{gap:14px}.iconbtn{width:33px;height:33px}.iconbtn svg{width:29px;height:29px}
-  .product{min-height:238px;padding:13px 11px 11px;border-radius:21px}
-  .product h3{margin-top:8px}.desc{height:34px;min-height:34px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.42}
-  .price-label{height:23px;min-height:23px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.35}
-  .enterprise{height:160px;padding:19px 18px}.benefits{max-width:272px;gap:9px 15px;font-size:10.3px;font-weight:700;color:#587190}
-  .buildings{right:50px;bottom:-3px;width:124px;height:142px;opacity:.92;filter:drop-shadow(-8px 9px 12px rgba(30,91,150,.16))}
-  .building{border-color:rgba(54,121,178,.43);background:linear-gradient(100deg,#79b4df 0%,#dff3ff 26%,#82bde5 48%,#edf9ff 69%,#6ca8d5 100%);transform:skewY(-1deg)}
-  .building.one{width:59px;height:137px}.building.two{right:46px;width:59px;height:103px}
-  .building:before{inset:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 8px,rgba(24,101,164,.25) 8px 10px),repeating-linear-gradient(0deg,transparent 0 9px,rgba(28,101,160,.24) 9px 11px)}
-  .feature{padding:11px 4px}.feature b{font-size:10.8px}.feature small{font-size:8.2px;letter-spacing:-.01em}.fi svg{width:32px;height:32px}
-  .telegram{min-height:70px;padding:10px 12px}.tg{width:46px;height:46px}.tg svg{width:27px;height:27px;display:block}.telegram b{font-size:12.5px}.telegram small{font-size:8.3px}.telegram a{font-size:10.5px;padding:10px 13px}
-}
-
-/* Reference-match fixed storefront canvas */
-.app header{padding:calc(17px + env(safe-area-inset-top)) 17px 12px}
-.app .brand{gap:11px}.app .logo{width:51px;height:51px}.app .brand b{font-size:24px;line-height:1.02;letter-spacing:-.035em}.app .brand small{margin-top:5px;font-size:11.2px;letter-spacing:.005em}
-.app .head-actions{gap:14px}.app .iconbtn{width:33px;height:33px}.app .iconbtn svg{width:29px;height:29px}
-.app .product{min-height:238px;padding:13px 11px 11px;border-radius:21px}
-.app .product h3{margin-top:8px}.app .desc{height:34px;min-height:34px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.42}
-.app .price-label{height:23px;min-height:23px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.35}
-.app .enterprise{height:160px;padding:19px 18px}.app .benefits{max-width:272px;gap:9px 15px;font-size:10.3px;font-weight:700;color:#587190}
-.app .buildings{right:50px;bottom:-3px;width:124px;height:142px;opacity:.92;filter:drop-shadow(-8px 9px 12px rgba(30,91,150,.16))}
-.app .building{border-color:rgba(54,121,178,.43);background:linear-gradient(100deg,#79b4df 0%,#dff3ff 26%,#82bde5 48%,#edf9ff 69%,#6ca8d5 100%);transform:skewY(-1deg)}
-.app .building.one{width:59px;height:137px}.app .building.two{right:46px;width:59px;height:103px}
-.app .building:before{inset:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 8px,rgba(24,101,164,.25) 8px 10px),repeating-linear-gradient(0deg,transparent 0 9px,rgba(28,101,160,.24) 9px 11px)}
-.app .feature{padding:11px 4px}.app .feature b{font-size:10.8px}.app .feature small{font-size:8.2px;letter-spacing:-.01em}.app .fi svg{width:32px;height:32px}
-.app .telegram{min-height:70px;padding:10px 12px}.app .tg{width:46px;height:46px}.app .tg svg{width:27px;height:27px;display:block}.app .telegram b{font-size:12.5px}.app .telegram small{font-size:8.3px}.app .telegram a{font-size:10.5px;padding:10px 13px}
-@media(max-width:370px){.app header{padding-left:14px;padding-right:14px}.app .logo{width:44px;height:44px}.app .brand b{font-size:19px}.app .brand small{font-size:9px}.app .head-actions{gap:9px}}
-
-/* Final density and enterprise legibility */
-.app .product{height:250px;min-height:250px}
-.app .desc{height:30px;min-height:30px}
-.app .price-label{height:13px;min-height:13px;-webkit-line-clamp:1;white-space:normal}
-.app .enterprise h3,.app .enterprise p,.app .benefits{position:relative;z-index:3}
-.app .benefits{max-width:292px}
-.app .consult{z-index:4}
-/* Reference 11-screen homepage alignment */
-.home-reference-note{display:none}
-.categories{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px 8px;padding:0 15px 18px}
-.cat{font-size:10px;font-weight:800}
-.ci{width:44px;height:44px;border-radius:12px;margin-bottom:6px;font-size:19px}
-.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product{height:176px!important;min-height:176px!important;padding:12px 11px 10px;border-radius:14px}
-.product .badge,.product .desc,.product .price-label{display:none!important}
-.plogo{width:48px;height:48px;border-radius:12px;margin-bottom:8px}
-.product h3{min-height:auto!important;margin:0 0 3px!important;font-size:12px;white-space:nowrap;text-overflow:ellipsis}
-.product h3:after{content:" 1个月";display:block;color:#6e819c;font-size:9px;font-weight:600;margin-top:4px}
-.price{margin:6px 0 8px;font-size:16px}
-.buy{height:31px;border-radius:16px}
-.enterprise,.features,.telegram{display:none!important}
-.section{padding-bottom:96px}
-.section-head{margin-bottom:10px}.section-head h2{font-size:19px}.section-head p{display:none}
-.hero{margin-bottom:14px;border-radius:14px}
-.search{height:43px;border-radius:13px;margin:0 15px 12px;padding:0 13px}
-.app header{padding:calc(10px + env(safe-area-inset-top)) 15px 8px}
-.app .logo{width:40px;height:40px}.app .brand{gap:8px}.app .brand b{font-size:18px}.app .brand small{font-size:8px;margin-top:4px}
-.app .head-actions{gap:8px}.app .iconbtn{width:28px;height:28px}.app .iconbtn svg{width:22px;height:22px}
-.bottom{height:68px}
-@media(min-width:390px) and (max-width:430px){.app{max-width:430px}.hero{margin-left:12px;margin-right:12px}.categories{padding-left:12px;padding-right:12px}}
- .eva-secondary-slogan{display:block;margin-top:3px;font-size:8px;letter-spacing:.12em;font-weight:800;color:#1688ff}.brand small{white-space:normal!important;line-height:1.35} 
-/* Global desktop/tablet layout: retain the mobile-first design while using available width. */
-@media (min-width:760px){
-  body{background:#eaf1f8}
-  .app{width:100%;max-width:1200px;min-height:100svh;padding:0 0 104px;border-inline:1px solid #e2ebf5;box-shadow:0 0 54px rgba(30,88,150,.10)}
-  header{max-width:1160px;margin:0 auto;padding:24px 34px 18px}
-  .brand b{font-size:28px}
-  .brand small{font-size:12px}
-  .search{width:min(680px,calc(100% - 68px));height:58px;margin:12px auto 24px}
-  .hero{margin:0 30px 26px;max-height:430px;aspect-ratio:2.37}
-  .hero img{width:100%;height:100%;object-fit:cover}
-  .categories{max-width:1140px;margin:0 auto;padding:8px 30px 30px;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-  .cat{font-size:13px}
-  .ci{width:62px;height:62px;border-radius:20px}
-  .section{max-width:1140px;margin:0 auto;padding:0 30px 30px}
-  .section-head{margin-bottom:18px}
-  .section-head h2{font-size:28px}
-  .section-head p{font-size:12px}
-  .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .product{min-height:282px;padding:18px 16px 16px;border-radius:22px}
-  .plogo{width:68px;height:68px}
-  .product h3{font-size:15px;min-height:38px}
-  .desc{font-size:12px;min-height:48px}
-  .price{font-size:21px}
-  .buy{height:42px;font-size:13px}
-  .enterprise{max-width:1140px;margin:8px auto 18px;height:178px;padding:25px 28px}
-  .enterprise h3{font-size:27px}
-  .enterprise p{font-size:13px}
-  .features{max-width:1140px;margin:0 auto 18px;gap:14px}
-  .feature{padding:16px 8px}
-  .feature b{font-size:13px}
-  .feature small{font-size:10px}
-  .telegram{max-width:1140px;margin:0 auto 22px;padding:14px 18px}
-  .telegram b{font-size:15px}
-  .telegram small{font-size:10px}
-  .bottom{max-width:1200px;height:82px;padding-bottom:0}
-  .bottom a{font-size:12px;gap:6px}
-  .bottom svg{width:25px;height:25px}
-}
-@media (min-width:1024px){
-  .categories{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
-  .products{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-  .hero{margin-left:34px;margin-right:34px}
-  .enterprise,.features,.telegram{width:calc(100% - 60px)}
-}
-</style>
-<link rel="stylesheet" href="/eva-reference-11.css?v=20260923-ref11a">
-<link rel="stylesheet" href="/eva-reference-final.css?v=20260923-final11"><link rel="stylesheet" href="/eva-reference-exact.css?v=20260923-exact3">
-<link rel="stylesheet" href="/desktop-layout.css?v=20261230-reference-shell">
-<link rel="stylesheet" href="/eva-reference-dark.css?v=20270102-approved-dark2"><style>.eva-official-brand-img{display:block;width:100%;height:100%;object-fit:contain}</style><style>
-/* EVA 11-screen reference: official brand + storefront essentials */
-.eva-page-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#0b2148}
-.eva-page-brand img{width:40px;height:40px;object-fit:contain}
-</style><link rel="stylesheet" href="/eva-phase1-approved.css?v=20270102-phase1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>EVA AI MARKET | The marketplace for AI tools</title>
+<link rel="stylesheet" href="/eva-phase1-design.css?v=20270102-phase1-rebuild">
 </head>
-<body class="eva-homepage eva-phase1">
-<aside class="eva-desktop-left" aria-label="Main navigation">
-  <a class="eva-rail-brand" href="/"><img src="/assets/eva-official-logo.svg" alt="">EVA AI MARKET</a>
-  <nav>
-    <a class="is-active" href="/">⌂ <span>Home</span></a>
-    <a href="/categories.html">▦ <span>Categories</span></a>
-    <a href="/products.html">◫ <span>Products</span></a>
-    <a href="/orders.html">▤ <span>Orders</span></a>
-    <a href="/profile.html">◉ <span>My Account</span></a>
-  </nav>
-  <a class="eva-rail-vip" href="https://t.me/eva007_8"><b>VIP MEMBERSHIP</b><span>Priority assistance and tailored AI solutions</span><strong>Contact Sales →</strong></a>
-  <a class="eva-rail-contact" href="https://t.me/evaaimarketshop"><b>Community Support</b><span>Join EVA AI MARKET on Telegram</span><small>● Community available</small></a>
-</aside>
-<main class="app">
-<header>
-<a class="brand" href="/">
-<span class="logo"><img src="/assets/eva-official-logo.svg" alt="EVA AI MARKET" class="eva-official-brand-img"></span>
-<span><b>EVA AI MARKET</b><small>Built for the Global AI Market.<span class="eva-secondary-slogan">POWERING THE FUTURE OF AI</span></small></span>
-</a>
-<div class="head-actions">
-<button class="iconbtn" onclick="location.href='/dashboard.html'" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i class="dot"></i></button>
-<button class="iconbtn" onclick="location.href='/cart.html'" aria-label="Shopping cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.8a2 2 0 002-1.5L21 8H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button>
-</div>
+<body class="eva-phase1">
+<div class="shell">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/" aria-label="EVA AI MARKET home">
+      <span class="brand-mark"><img src="/assets/eva-official-logo.svg" alt=""></span>
+      <span class="brand-text"><span class="brand-name">EVA AI MARKET</span><span class="brand-tag">Built for the global AI market</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Primary">
+      <a href="/products.html" aria-current="page">Catalog</a>
+      <a href="/categories.html">Categories</a>
+      <a href="https://t.me/eva007_8">VIP</a>
+      <a href="https://t.me/eva007_8">Sell</a>
+      <a href="https://t.me/evaaimarketshop">Help</a>
+    </nav>
+    <div class="top-actions">
+      <a class="icon-btn" href="/dashboard.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></a>
+      <a class="icon-btn" href="/cart.html" aria-label="Shopping cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.8a2 2 0 002-1.5L21 8H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></a>
+    </div>
+  </div>
+  <div class="search-row">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="homeSearch" type="search" placeholder="Search AI products, services, or brands" aria-label="Search products"></label>
+  </div>
 </header>
-<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#18345b" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="homeSearch" placeholder="Search AI products, services, or brands..."><svg class="scan" viewBox="0 0 24 24" fill="none" stroke="#173558" stroke-width="1.8" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></svg></div>
-<section class="hero"><img src="/assets/eva-reference-hero.jpg?v=20260923-final2" width="719" height="303" decoding="async" fetchpriority="high" alt="EVA AI MARKET"><a class="hero-hit" href="/products.html" aria-label="Explore products"></a></section>
-<section class="categories">
-<a class="cat" href="/categories.html?cat=AI聊天"><div class="ci ci-chat">💬</div>AI Chat</a>
-<a class="cat" href="/categories.html?cat=AI绘画"><div class="ci ci-art">🎨</div>AI Art</a>
-<a class="cat" href="/categories.html?cat=AI视频"><div class="ci ci-video">▶</div>AI Video</a>
-<a class="cat" href="/categories.html?cat=AI音乐"><div class="ci" style="color:#fff;background:linear-gradient(145deg,#b46cff,#7556ff)!important">♫</div>AI Music</a>
-<a class="cat" href="/categories.html?cat=办公效率"><div class="ci" style="color:#fff;background:linear-gradient(145deg,#ff7aa8,#ff4f78)!important">✣</div>Productivity</a>
-<a class="cat" href="/categories.html?cat=开发工具"><div class="ci ci-api">&lt;/&gt;</div>Developer Tools</a>
-<a class="cat" href="/categories.html?cat=云服务"><div class="ci ci-cloud">☁</div>Cloud Services</a>
-<a class="cat" href="/categories.html?cat=自动化"><div class="ci" style="color:#fff;background:linear-gradient(145deg,#41c9de,#168eff)!important">⚙</div>Automation</a>
-<a class="cat" href="/categories.html?cat=存储备份"><div class="ci" style="color:#fff;background:linear-gradient(145deg,#74ca72,#39a84b)!important">↥</div>Storage</a>
-<a class="cat" href="/categories.html"><div class="ci ci-more">•••</div>More</a>
-</section>
-<section class="section"><div class="section-head"><div><h2><span class="fire">🔥</span>Popular Products</h2><p>Prices shown in USD · AI products and services for customers worldwide</p></div><a href="/products.html">View all ›</a></div><div class="products" id="homeProducts"><div class="notice">Loading products…</div></div></section>
-<section class="enterprise eva-vip-banner"><div class="eva-vip-crown" aria-hidden="true">👑</div><div class="eva-vip-copy"><h3>VIP Exclusive Benefits</h3><p>More Discounts · Priority Support · Special Offers</p></div><div class="eva-vip-gift" aria-hidden="true">🎁</div><a class="consult" href="https://t.me/eva007_8">Join VIP →</a></section>
-<section class="features"><div class="feature"><div class="fi"><svg viewBox="0 0 32 32"><path d="M16 3l10 4v7c0 7-4 12-10 15C10 26 6 21 6 14V7z" fill="#218cff"/><path d="M11 16l3 3 7-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div><b>Secure checkout</b><small>Clear product information</small></div><div class="feature"><div class="fi"><svg viewBox="0 0 32 32"><path d="M18 2L7 18h8l-1 12 11-17h-8z" fill="#ffbd13"/></svg></div><b>Fast fulfillment</b><small>Order status and delivery updates</small></div><div class="feature"><div class="fi"><svg viewBox="0 0 32 32"><path d="M6 17v-2a10 10 0 0120 0v2" fill="none" stroke="#147cf0" stroke-width="3"/><rect x="3" y="16" width="6" height="10" rx="3" fill="#42a9ff"/><rect x="23" y="16" width="6" height="10" rx="3" fill="#147cf0"/><path d="M23 26c-2 3-5 3-8 3" fill="none" stroke="#147cf0" stroke-width="2"/></svg></div><b>Customer support</b><small>Help when you need it</small></div><div class="feature"><div class="fi"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="#1688ff" stroke-width="2.5"/><path d="M3 16h26M16 3c5 5 5 21 0 26M16 3c-5 5-5 21 0 26" fill="none" stroke="#1688ff" stroke-width="2"/></svg></div><b>Global access</b><small>Designed for worldwide customers</small></div></section>
-<section class="telegram"><div class="tg"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M27.7 5.1L3.9 14.3c-1.6.6-1.6 1.5-.3 1.9l6.1 1.9 2.3 7.1c.3.8.1 1.1.9 1.1.6 0 .9-.3 1.2-.6l3-2.9 6.2 4.6c1.1.6 2 .3 2.3-1.1l4.1-19.2c.4-1.8-.7-2.7-2-2zM11 17.7l12.9-8.1c.6-.4 1.2-.2.7.2L14 19.4l-.4 4.2z"/></svg></div><div><b>Join the EVA AI MARKET community</b><small>Product updates · Service news · Tutorials · Customer support</small></div><a href="https://t.me/evaaimarketshop">Join Community →</a></section>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <span class="kicker">The marketplace for AI tools</span>
+      <h1 id="heroTitle">Find the right AI for the work in front of you.</h1>
+      <p>Compare products, check current pricing and stock, then buy from your wallet balance. Delivery details appear in your account.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/products.html">Browse products</a>
+        <a class="btn btn-ghost" href="https://t.me/eva007_8">Explore VIP</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="catHead">
+    <div class="section-head"><div><h2 id="catHead">Shop by need</h2></div><a href="/categories.html">All categories</a></div>
+    <div class="categories">
+<a class="cat" href="/categories.html?cat=AI聊天"><span class="ci" aria-hidden="true">💬</span>AI Chat</a>
+<a class="cat" href="/categories.html?cat=AI绘画"><span class="ci" aria-hidden="true">🎨</span>AI Art</a>
+<a class="cat" href="/categories.html?cat=AI视频"><span class="ci" aria-hidden="true">▶</span>AI Video</a>
+<a class="cat" href="/categories.html?cat=开发工具"><span class="ci" aria-hidden="true">&lt;/&gt;</span>Developer Tools</a>
+<a class="cat" href="/categories.html?cat=云服务"><span class="ci" aria-hidden="true">☁</span>Cloud Services</a>
+<a class="cat" href="/categories.html?cat=办公效率"><span class="ci" aria-hidden="true">✣</span>Productivity</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featHead">
+    <div class="section-head"><div><h2 id="featHead">Popular products</h2><p>Prices shown in USD</p></div><a href="/products.html">View all</a></div>
+    <div class="products" id="homeProducts" aria-live="polite">
+      <div class="skeleton" aria-hidden="true"></div>
+      <div class="skeleton" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="vip" aria-labelledby="vipHead">
+    <div class="vip-copy">
+      <span class="kicker" style="color:var(--gold)">EVA VIP</span>
+      <h2 id="vipHead">Member pricing on <em>selected services.</em></h2>
+      <p>Contact sales for membership terms and priority assistance. Prices are confirmed before any payment.</p>
+      <div style="margin-top:14px"><a class="btn btn-gold" href="https://t.me/eva007_8">Join VIP</a></div>
+    </div>
+    <div class="tiers">
+      <div class="tier"><div><b>Silver</b><span>Member pricing on select items</span></div><span class="gold">Terms on request</span></div>
+      <div class="tier"><div><b>Gold</b><span>Member pricing with priority support</span></div><span class="gold">Terms on request</span></div>
+      <div class="tier"><div><b>Platinum</b><span>Dedicated onboarding for teams</span></div><span class="gold">Terms on request</span></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="trustHead">
+    <div class="section-head"><div><h2 id="trustHead">Why buy here</h2></div></div>
+    <div class="trust">
+      <div><b>Live catalog</b><span>Products and prices load from the store.</span></div>
+      <div><b>Wallet purchases</b><span>Buy with your balance. Deposits are checked by our team.</span></div>
+      <div><b>Stock at checkout</b><span>Availability is confirmed when you buy.</span></div>
+      <div><b>Support on Telegram</b><span>Ask about orders or custom services.</span></div>
+    </div>
+  </section>
 </main>
-<aside class="eva-desktop-right" aria-label="Account shortcuts">
-  <a class="eva-wallet-card" href="/dashboard.html"><span>My Wallet</span><b>Manage balance and account activity</b><strong>Open Dashboard →</strong></a>
-  <div class="eva-quick-card"><h3>Quick Access</h3><a href="/products.html"><span>Browse products</span><b>→</b></a><a href="/orders.html"><span>Track orders</span><b>→</b></a><a href="/profile.html"><span>Account settings</span><b>→</b></a><a href="/dashboard.html"><span>Wallet & dashboard</span><b>→</b></a></div>
-  <a class="eva-right-vip" href="https://t.me/eva007_8"><div>✦</div><b>VIP Service</b><span>Bulk buyers and business support</span><strong>Contact us →</strong></a>
-</aside>
-<nav class="bottom">
-<a class="active" href="/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
-<a href="/categories.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Categories</a>
-<a href="/products.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.8a2 2 0 002-1.5L21 8H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Products</a>
-<a href="/orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Orders</a>
-<a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.5 3.5-7 8-7s7.2 2.5 8 7"/></svg>Account</a>
+
+<footer class="footer">
+  <div>
+    <div class="brand-name" style="font-weight:700;letter-spacing:.08em;color:var(--ink)">EVA AI MARKET</div>
+    <small>A marketplace for AI tools and services.</small>
+  </div>
+  <div class="links">
+    <a href="/products.html">Catalog</a>
+    <a href="/categories.html">Categories</a>
+    <a href="/orders.html">Orders</a>
+    <a href="/profile.html">Account</a>
+    <a href="https://t.me/evaaimarketshop">Help and support</a>
+    <a href="/api-docs.html">API docs</a>
+  </div>
+  <small>© EVA AI MARKET</small>
+</footer>
+</div>
+
+<nav class="tabbar" aria-label="Mobile navigation">
+  <a class="active" href="/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Home</span></a>
+  <a href="/products.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Shop</span></a>
+  <a href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg><span>Wallet</span></a>
+  <a href="/orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span>Orders</span></a>
+  <a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.5 3.5-7 8-7s7.2 2.5 8 7"/></svg><span>Account</span></a>
 </nav>
+
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brand=p=>{const s=((p?.name||'')+' '+(p?.category||'')).toLowerCase();
@@ -226,15 +125,21 @@ const mid='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 47h45M16 43l
 const aws='<svg viewBox="0 0 80 48" aria-hidden="true"><text x="7" y="28" font-size="25" font-family="Arial,sans-serif" font-weight="700" fill="#202b3c">aws</text><path d="M14 34c14 8 36 8 50-1" fill="none" stroke="#ff9900" stroke-width="3" stroke-linecap="round"/><path d="M58 31l7 2-4 6" fill="none" stroke="#ff9900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const gcloud='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 48H48a11 11 0 001-22 18 18 0 00-34-3A13 13 0 0022 48z" fill="none" stroke="#4285f4" stroke-width="8"/><path d="M16 24a18 18 0 0115-10" fill="none" stroke="#ea4335" stroke-width="8"/><path d="M31 14a18 18 0 0118 12" fill="none" stroke="#fbbc04" stroke-width="8"/><path d="M22 48a13 13 0 01-7-25" fill="none" stroke="#34a853" stroke-width="8"/></svg>';
 if(s.includes('chatgpt')||s.includes('openai'))return [openai,'openai'];if(s.includes('claude'))return [claude,'claude'];if(p?.id==='google-ai-pro')return [gcloud,'google'];if(s.includes('midjourney'))return [mid,'midjourney'];if(s.includes('gemini')||s.includes('google ai ultra'))return [gemini,'gemini'];if(s.includes('aws'))return [aws,'aws'];if(s.includes('google'))return [gcloud,'google'];if(s.includes('kiro'))return ['K','kiro'];return ['AI','']};
+function renderHomeError(e){const root=document.getElementById('homeProducts');root.innerHTML='<div class="state" role="alert"><strong>Products are temporarily unavailable.</strong><p>'+esc(e&&e.message?e.message:'Please try again.')+'</p><button class="btn btn-ghost" type="button" id="retryHome">Retry</button></div>';document.getElementById('retryHome').onclick=loadHome}
+function loadHome(){
+const root=document.getElementById('homeProducts');
 fetch('/api/store',{cache:'no-store'}).then(async r=>{const b=await r.json();if(!r.ok)throw new Error(b.error||'Catalog unavailable');return b}).then(b=>{
 const all=Array.isArray(b.products)?b.products:[];
 const realIds=['chatgpt-plus','claude-pro','google-ai-pro','kiro-pro','aws-8','supergrok-1m'];
 const real=Object.fromEntries(realIds.map(id=>[id,all.find(p=>p.id===id)]));
 const list=realIds.map(id=>real[id]).filter(Boolean);
-const root=document.getElementById('homeProducts');
-root.innerHTML=list.map((p,i)=>{const [ic,cl]=brand(p);const title=p.id==='gemini-ultra-5x'?'Gemini Ultra':p.id==='aws-8'?'AWS 云服务':p.id==='google-ai-pro'?'Google Cloud':p.name;const contactOnly=['contact','reference'].includes(String(p.purchase_mode||'balance').toLowerCase());const unavailable=!contactOnly&&!p.placeholder&&p.unlimited_stock!==true&&Number(p.stock)<=0;const price=p.placeholder||contactOnly?'Contact for Price':'US$ '+Number(p.price_usd||0).toFixed(1);const action=p.placeholder||contactOnly?'联系咨询 →':(unavailable?'暂时缺货':'立即购买 →');return '<article class="product"><span class="badge">'+(i===1?'推荐':'热门')+'</span><div class="plogo '+cl+'">'+ic+'</div><h3>'+esc(title)+'</h3><div class="desc">'+esc(p.subtitle||p.category||'优质 AI 服务')+'</div><div class="price">'+price+'</div><div class="price-label">'+esc(p.official_price_label||'月度方案')+'</div><button class="buy" data-id="'+esc(p.id)+'" '+(unavailable?'disabled':'')+'>'+action+'</button></article>'}).join('');
+if(!list.length){root.innerHTML='<div class="state"><strong>No products to show right now.</strong><p>New listings appear here when they are published.</p></div>';return}
+root.innerHTML=list.map((p,i)=>{const [ic,cl]=brand(p);const title=p.id==='gemini-ultra-5x'?'Gemini Ultra':p.id==='aws-8'?'AWS 云服务':p.id==='google-ai-pro'?'Google Cloud':p.name;const contactOnly=['contact','reference'].includes(String(p.purchase_mode||'balance').toLowerCase());const unavailable=!contactOnly&&!p.placeholder&&p.unlimited_stock!==true&&Number(p.stock)<=0;const price=p.placeholder||contactOnly?'Contact for Price':'US$ '+Number(p.price_usd||0).toFixed(1);const action=p.placeholder||contactOnly?'Contact sales':(unavailable?'Out of stock':'Buy now');return '<article class="product"><span class="badge">Popular</span><div class="plogo '+cl+'">'+ic+'</div><h3>'+esc(title)+'</h3><div class="desc">'+esc(p.subtitle||p.category||'优质 AI 服务')+'</div><div class="price">'+price+'</div><div class="price-label">'+esc(p.official_price_label||'Monthly plan')+'</div><button class="buy" data-id="'+esc(p.id)+'" '+(unavailable?'disabled':'')+'>'+action+'</button></article>'}).join('');
 root.querySelectorAll('.buy').forEach(btn=>btn.onclick=()=>{if(btn.dataset.id==='midjourney-placeholder'){location.href='https://t.me/EVADigitalMarket_1';return}const p=all.find(x=>String(x.id)===String(btn.dataset.id));if(!p)return;if(['contact','reference'].includes(String(p.purchase_mode||'balance').toLowerCase())){location.href='https://t.me/eva007_8?text='+encodeURIComponent('Hello, I want to order '+p.name+'. Please send the current price.');return;}if(p.unlimited_stock!==true&&Number(p.stock)<=0)return;sessionStorage.setItem('eva-checkout-product',JSON.stringify(p));location.href='/product.html?id='+encodeURIComponent(btn.dataset.id)});
-}).catch(e=>document.getElementById('homeProducts').innerHTML='<div class="notice">'+esc(e.message)+'</div>');
+}).catch(renderHomeError);
+}
+
+loadHome();
 document.getElementById('homeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')location.href='/products.html?q='+encodeURIComponent(e.target.value||'')});
 </script>
 <script src="/logo-mapping.js?v=20260926-official-200" defer></script>
