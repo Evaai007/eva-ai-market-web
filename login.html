@@ -1,85 +1,81 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f8fbff">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
 <title>Log in | EVA AI MARKET</title>
-<style>
-:root{--blue:#1688ff;--navy:#0b2148;--muted:#8190a5;--line:#e4edf6;--bg:#f7fbff}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#edf5fb;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
-body{display:flex;justify-content:center}.app{width:100%;max-width:430px;min-height:100svh;background:linear-gradient(180deg,#fbfdff,#f4f9fd 72%,#fff);padding:calc(20px + env(safe-area-inset-top)) 18px 28px;box-shadow:0 0 42px rgba(26,83,145,.08)}
-.back{width:34px;height:34px;border:0;background:#fff;border-radius:10px;color:#17365e;font-size:22px;box-shadow:0 5px 14px rgba(35,89,146,.06)}
-.brand{text-align:center;margin-top:18px}.logo{width:66px;height:66px;margin:0 auto 10px;display:grid;place-items:center}.logo svg{width:66px;height:66px}.brand h1{margin:0;font-size:21px;font-weight:950;letter-spacing:-.02em}.brand p{margin:6px 0 0;font-size:9.5px;color:#8190a5}.brand .brand-secondary{display:block;margin-top:5px;font-size:8px;font-weight:850;letter-spacing:.12em;color:#1688ff}
-.card{margin-top:22px;background:#fff;border:1px solid #e4edf6;border-radius:18px;padding:18px 15px 16px;box-shadow:0 10px 28px rgba(35,89,146,.07)}
-.card h2{margin:0;font-size:17px;font-weight:950}.card .lead{margin:5px 0 15px;font-size:9.5px;color:#8190a5}
-.field{margin-bottom:12px}.field-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.field label{font-size:9.5px;font-weight:900;color:#36506f}.field input{width:100%;height:43px;border:1px solid #dfe8f2;border-radius:11px;background:#fbfdff;padding:0 12px;outline:0;color:#17365e;font-size:11px}.field input:focus{border-color:#1688ff;box-shadow:0 0 0 3px rgba(22,136,255,.08)}.password-wrap{position:relative}.password-wrap input{padding-right:58px}.password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#1688ff;font-size:9px;font-weight:900}
-#forgot-password{border:0;background:transparent;padding:0;color:#1688ff;font-size:8.8px;font-weight:850}
-.submit{width:100%;height:44px;border:0;border-radius:12px;background:linear-gradient(180deg,#2baaff,#117df0);color:#fff;font-size:12px;font-weight:950;box-shadow:0 6px 14px rgba(10,119,236,.22);margin-top:3px}
-.auth-status{min-height:18px;margin:11px 0 0;text-align:center;font-size:9px;color:#7e8da1}.auth-status.success{color:#0ca468}.auth-status.error{color:#e23a54}
-.signup-link{text-align:center;margin-top:14px;font-size:9.5px;color:#7f8ea3}.signup-link a{color:#1688ff;text-decoration:none;font-weight:900}
-.divider{display:flex;align-items:center;gap:8px;margin:16px 0;color:#a0acbb;font-size:8px}.divider:before,.divider:after{content:"";height:1px;background:#e7eef7;flex:1}
-.safe{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.safe div{height:50px;border:1px solid #e5edf6;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7e8da1;font-size:7.5px}.safe b{color:#1688ff;font-size:14px;margin-bottom:2px}
-.hidden-signup{display:none!important}
-@media(max-width:370px){.app{padding-left:14px;padding-right:14px}.card{padding-left:13px;padding-right:13px}}
-</style>
-<style>.eva-official-brand-img{display:block;width:100%;height:100%;object-fit:contain}</style><style>
-/* EVA 11-screen mobile consistency */
-html{background:#edf5fb}
-body{background:#edf5fb!important}
-@media(max-width:430px){
-  body{overflow-x:hidden}
-  main,.app,.page,.container,.shell{max-width:430px!important;margin-left:auto!important;margin-right:auto!important}
-  img{max-width:100%}
-  input,select,button{font-size:16px; /* prevents iOS auto-zoom */ }
-}
-.eva-official-brand-img{display:block;width:100%;height:100%;object-fit:contain}
-</style><link rel="stylesheet" href="/desktop-layout.css?v=20261228-global-desktop">
+<link rel="stylesheet" href="/eva-phase1-design.css?v=20270102-phase1-auth">
 </head>
-<body>
-<main class="app">
-<button class="back" onclick="history.back()" aria-label="Back">‹</button>
+<body class="eva-phase1" data-page="auth">
+<div class="shell auth-shell">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="icon-btn" href="/" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <a class="brand" href="/" aria-label="EVA AI MARKET home">
+      <span class="brand-mark"><img src="/assets/eva-official-logo.svg" alt=""></span>
+      <span class="brand-text"><span class="brand-name">EVA AI MARKET</span><span class="brand-tag">Built for the global AI market</span></span>
+    </a>
+    <span class="topbar-spacer" aria-hidden="true"></span>
+  </div>
+</header>
 
-<section class="brand">
-<div class="logo"><img src="/assets/eva-official-logo.svg" alt="EVA AI MARKET" class="eva-official-brand-img"></div>
-<h1>EVA AI MARKET</h1>
-<p>Built for the Global AI Market.<span class="brand-secondary">POWERING THE FUTURE OF AI</span></p>
-</section>
+<main class="auth-main">
+  <section class="auth-intro" aria-label="About your account">
+    <span class="kicker">Your EVA account</span>
+    <h1>Access your AI tools, orders and wallet in one place.</h1>
+    <p>Sign in to buy products, check your order status and manage your wallet balance.</p>
+    <div class="auth-points">
+      <div class="auth-point"><b>Orders in one place</b><span>Track purchases and delivery details from your account.</span></div>
+      <div class="auth-point"><b>Wallet balance</b><span>Buy with your balance and follow deposits as they are checked.</span></div>
+      <div class="auth-point"><b>Support on Telegram</b><span>Ask about an order or a custom service at any time.</span></div>
+    </div>
+  </section>
 
-<section class="card">
-<h2>欢迎回来</h2>
-<p class="lead">登录您的 EVA AI MARKET 账户</p>
+  <section class="auth-card" aria-labelledby="authTitle">
+    <div class="auth-tabs" role="tablist" aria-label="Account">
+      <button class="auth-tab active" type="button" role="tab" aria-selected="true" data-auth-tab="login-form">Log in</button>
+      <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="signup-form">Create account</button>
+    </div>
+    <h2 class="auth-title" id="authTitle">Welcome back</h2>
+    <p class="auth-lead">Log in to your EVA AI MARKET account.</p>
 
-<form id="login-form" class="auth-form">
-<div class="field">
-<div class="field-head"><label for="login-email">邮箱地址</label></div>
-<input type="email" id="login-email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-</div>
+    <form id="login-form" class="auth-form">
+      <div class="field">
+        <div class="field-head"><label for="login-email">Email address</label></div>
+        <input type="email" id="login-email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="login-password">Password</label><button id="forgot-password" class="link-btn" type="button">Forgot password?</button></div>
+        <div class="password-wrap">
+          <input type="password" id="login-password" autocomplete="current-password" minlength="8" required placeholder="Enter your password">
+          <button class="password-toggle" type="button" data-toggle-password="login-password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Log in</button>
+    </form>
 
-<div class="field">
-<div class="field-head"><label for="login-password">密码</label><button id="forgot-password" type="button">忘记密码？</button></div>
-<div class="password-wrap">
-<input type="password" id="login-password" autocomplete="current-password" minlength="8" required placeholder="请输入密码">
-<button class="password-toggle" type="button" data-toggle-password="login-password" aria-pressed="false">Show</button>
-</div>
-</div>
+    <form id="signup-form" class="auth-form" hidden>
+      <div class="field">
+        <div class="field-head"><label for="signup-email">Email address</label></div>
+        <input type="email" id="signup-email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="signup-password">Password</label></div>
+        <div class="password-wrap">
+          <input type="password" id="signup-password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+          <button class="password-toggle" type="button" data-toggle-password="signup-password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    </form>
 
-<button class="submit" type="submit">登录</button>
-</form>
+    <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
 
-<p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
-
-<div class="signup-link">还没有账户？ <a href="/signup.html">立即注册</a></div>
-<div class="divider">安全登录</div>
-<div class="safe"><div><b>▣</b>加密保护</div><div><b>ϟ</b>快速访问</div><div><b>◇</b>账户安全</div></div>
-</section>
-
-<form id="signup-form" class="auth-form hidden-signup" hidden>
-<input type="email" id="signup-email" autocomplete="email">
-<input type="password" id="signup-password" autocomplete="new-password" minlength="8">
-<button type="submit">Create Account</button>
-</form>
+    <div class="signup-link">New here? <a href="/signup.html">Open the full sign-up page</a></div>
+  </section>
 </main>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/auth.js?v=20260918-password1"></script>

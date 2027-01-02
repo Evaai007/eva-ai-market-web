@@ -1,117 +1,99 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f8fbff">
-<title>Product Details | EVA AI MARKET</title>
-<style>
-:root{--blue:#1688ff;--navy:#0b2148;--red:#ff3150;--muted:#8190a5;--line:#e5edf6;--bg:#f7fbff}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#edf5fb;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
-body{display:flex;justify-content:center}.product-app{width:100%;max-width:430px;min-height:100svh;background:#fff;padding-bottom:74px;box-shadow:0 0 42px rgba(26,83,145,.08)}
-.topbar{height:50px;padding:calc(7px + env(safe-area-inset-top)) 12px 7px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eef3f8}.topbar button{width:32px;height:32px;border:0;background:transparent;color:#17365e;font-size:23px;display:grid;place-items:center}.top-actions{display:flex;gap:7px}
-.hero{padding:14px 15px 8px;display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:start}.detail-art{width:74px;height:74px;border-radius:16px;background:linear-gradient(145deg,#f2f8ff,#fff);border:1px solid #e4edf6;display:grid;place-items:center;box-shadow:0 6px 18px rgba(35,89,146,.06);position:relative;overflow:hidden}.detail-art:after{content:attr(data-icon);font-size:38px;font-weight:950;color:#1688ff}.title-wrap h1{margin:2px 0 5px;font-size:17px;font-weight:950;line-height:1.15}.sub{font-size:9px;color:#7e8ea4;line-height:1.45;min-height:26px}.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.badge{height:22px;padding:0 7px;border-radius:11px;display:flex;align-items:center;background:#eef7ff;border:1px solid #d7ecff;color:#1680ec;font-size:8px;font-weight:800}.badge.green{background:#ecfbf4;border-color:#c9f1dd;color:#0ca468}
-.price-row{padding:0 15px 10px;display:flex;align-items:end;justify-content:space-between}.big-price{color:var(--red);font-size:23px;font-weight:950}.stock{font-size:10px;font-weight:900;color:#11a86d}
-.section{padding:10px 15px}.section-title{font-size:11px;font-weight:950;margin-bottom:8px}.ref-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.ref-plan{height:58px;border:1px solid #e2ebf5;border-radius:10px;background:#fff;color:#17365e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px}.ref-plan b{font-size:9px}.ref-plan strong{font-size:8.5px;color:#ff3150}.ref-plan small{font-size:6.5px;color:#8190a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.ref-plan.active{border:2px solid #1688ff;background:#f4f9ff;box-shadow:0 4px 12px rgba(22,136,255,.10)}.ref-plan:disabled{opacity:.55}
-.primary{width:100%;height:44px;border:0;border-radius:11px;background:linear-gradient(180deg,#2ba9ff,#127ef0);color:#fff;font-size:12px;font-weight:950;box-shadow:0 6px 13px rgba(18,126,240,.22)}.primary:disabled{opacity:.45;box-shadow:none}
-.ref-benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:2px 15px 10px}.ref-benefit{min-height:62px;border:1px solid #e4edf6;border-radius:11px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 12px rgba(35,89,146,.04)}.ref-benefit i{font-style:normal;font-size:17px;color:#1688ff}.ref-benefit b{font-size:8.5px;margin-top:4px}.ref-benefit small{font-size:7px;color:#8b98a9;margin-top:2px}
-.ref-tabs{border-top:8px solid #f7fbff;margin-top:2px}.ref-tab-head{display:grid;grid-template-columns:repeat(3,1fr);height:44px;border-bottom:1px solid #e8eff7}.ref-tab-head button{border:0;background:#fff;color:#7d8da3;font-size:10px;font-weight:800;position:relative}.ref-tab-head button.active{color:#17365e}.ref-tab-head button.active:after{content:"";position:absolute;left:28%;right:28%;bottom:0;height:2px;border-radius:2px;background:#1688ff}.ref-tab-body{padding:13px 15px 18px;color:#6f8098;font-size:9.5px;line-height:1.75}
-.features{list-style:none;margin:0;padding:0;display:none}
-.eva-bottom{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;height:68px;padding-bottom:env(safe-area-inset-bottom);z-index:40;background:rgba(255,255,255,.98);border-top:1px solid #e7eef7;display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 -6px 18px rgba(34,85,140,.05)}.eva-bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#7e8ca0;text-decoration:none;font-size:9px}.eva-bottom a span{font-size:18px}.eva-bottom a.active{color:#1684ff;font-weight:900}
-@media(max-width:370px){.hero{grid-template-columns:66px minmax(0,1fr)}.detail-art{width:66px;height:66px}.detail-art:after{font-size:33px}.ref-plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.ref-plan{height:54px}}
-</style>
-<style>.eva-page-logo{position:absolute;left:43px;width:24px;height:24px;object-fit:contain}.topbar .eva-page-logo{position:static;width:26px;height:26px;margin-right:auto;margin-left:6px}.topbar{justify-content:flex-start!important}.topbar .top-actions{margin-left:auto}</style><style>
-/* EVA 11-screen mobile consistency */
-html{background:#edf5fb}
-body{background:#edf5fb!important}
-@media(max-width:430px){
-  body{overflow-x:hidden}
-  main,.app,.page,.container,.shell{max-width:430px!important;margin-left:auto!important;margin-right:auto!important}
-  img{max-width:100%}
-  input,select,button{font-size:16px; /* prevents iOS auto-zoom */ }
-}
-.eva-official-brand-img{display:block;width:100%;height:100%;object-fit:contain}
-</style><link rel="stylesheet" href="/desktop-layout.css?v=20261228-global">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>Product details | EVA AI MARKET</title>
+<link rel="stylesheet" href="/eva-phase1-design.css?v=20270102-phase1-product">
 </head>
-<body data-page="product">
-<main class="product-app">
-<div class="topbar">
-<button onclick="history.back()" aria-label="Back">‹</button><img class="eva-page-logo" src="/assets/eva-official-logo.svg" alt="EVA AI MARKET">
-<div class="top-actions">
-<button id="favoriteBtn" aria-label="Favorite">♡</button>
-<button id="shareBtn" aria-label="Share">⌯</button>
-</div>
-</div>
+<body class="eva-phase1" data-page="product">
+<div class="shell pd-shell">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="icon-btn" href="/products.html" aria-label="Back to catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <a class="brand" href="/" aria-label="EVA AI MARKET home">
+      <span class="brand-mark"><img src="/assets/eva-official-logo.svg" alt=""></span>
+      <span class="brand-text"><span class="brand-name">EVA AI MARKET</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="favoriteBtn" type="button" aria-label="Save to favourites">&#9825;</button>
+      <button class="icon-btn" id="shareBtn" type="button" aria-label="Share product">&#8943;</button>
+    </div>
+  </div>
+</header>
 
-<section class="hero">
-<div class="detail-art" id="detailArt" data-icon="AI"></div>
-<div class="title-wrap">
-<h1 id="pName">Loading product…</h1>
-<div class="sub" id="pSub"></div>
-<div class="badges" id="pBadges"></div>
-</div>
-</section>
+<main class="pd">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/products.html">Catalog</a><span aria-hidden="true">/</span><span>Product</span></nav>
 
-<div class="price-row">
-<div class="big-price" id="pPrice">—</div>
-<div class="stock" id="pStock">Checking stock…</div>
-</div>
-<p class="currency-note" style="margin:0 18px 12px;color:#7b8da6;font-size:12px">Prices are displayed in USD. Wallet payments and deposits use USDT.</p>
+  <div class="pd-grid">
+    <section class="pd-media" aria-label="Product image">
+      <div class="detail-art" id="detailArt" data-icon="AI"></div>
+    </section>
 
-<section class="section">
-<div class="section-title">套餐类型</div>
-<div class="ref-plans">
-<button class="ref-plan active" type="button"><b>Basic</b><strong id="planBasic">—</strong></button>
-<button class="ref-plan" type="button" disabled><b>Standard</b><strong>—</strong></button>
-<button class="ref-plan" type="button" disabled><b>Pro</b><strong>—</strong></button>
-<button class="ref-plan" type="button" disabled><b>Mega</b><strong>—</strong></button>
-</div>
-</section>
+    <section class="pd-info" aria-labelledby="pName">
+      <div class="title-wrap">
+        <h1 id="pName">Loading product…</h1>
+        <div class="sub" id="pSub"></div>
+        <div class="badges" id="pBadges"></div>
+      </div>
 
-<section class="section" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="primary" id="addToCart" type="button" style="background:#eef7ff;color:#1680ee;box-shadow:none;border:1px solid #cfe8ff">加入购物车</button><button class="primary" id="buyNow">立即购买 →</button></section>
+      <div class="price-card">
+        <div class="big-price" id="pPrice" aria-live="polite">—</div>
+        <div class="stock" id="pStock">Checking stock…</div>
+        <p class="currency-note">Prices are shown in USD.</p>
+      </div>
 
-<div class="ref-benefits">
-<div class="ref-benefit"><i>⬟</i><b>官方正版</b></div>
-<div class="ref-benefit"><i>ϟ</i><b>自动开通</b></div>
-<div class="ref-benefit"><i>◉</i><b>专业支持</b></div>
-<div class="ref-benefit"><i>♢</i><b>7×24小时</b></div>
-</div>
+      <section class="section plans-section">
+        <h2 class="section-title">Plan</h2>
+        <div class="ref-plans">
+          <button class="ref-plan active" type="button" disabled><b>Selected plan</b><strong id="planBasic">—</strong></button>
+        </div>
+      </section>
 
-<ul class="features" id="pFeatures"></ul>
+      <div class="buy-bar" id="buyBar">
+        <button class="btn btn-ghost" id="addToCart" type="button">Add to cart</button>
+        <button class="btn btn-primary" id="buyNow" type="button" disabled>Buy now</button>
+      </div>
 
-<div class="ref-tabs">
-<div class="ref-tab-head">
-<button class="active" type="button">产品介绍</button>
-<button type="button">功能特点</button>
-<button type="button">常见问题</button>
-</div>
-<div class="ref-tab-body" id="refTabBody">专业 AI 服务，购买前请确认当前套餐、库存、地区限制与交付说明。</div>
-</div>
+      <div class="ref-benefits" aria-label="Purchase highlights">
+        <div class="ref-benefit"><i aria-hidden="true">&#9670;</i><b>Clear pricing</b></div>
+        <div class="ref-benefit"><i aria-hidden="true">&#9889;</i><b>Stock checked</b></div>
+        <div class="ref-benefit"><i aria-hidden="true">&#9673;</i><b>Support on Telegram</b></div>
+        <div class="ref-benefit"><i aria-hidden="true">&#9685;</i><b>Delivery in account</b></div>
+      </div>
 
-<nav class="eva-bottom">
-<a href="/"><span>⌂</span>首页</a>
-<a href="/categories.html"><span>▦</span>分类</a>
-<a href="/products.html"><span>🛒</span>产品</a>
-<a href="/orders.html"><span>▤</span>订单</a>
-<a href="/profile.html"><span>♙</span>我的</a>
-</nav>
+      <ul class="features" id="pFeatures"></ul>
+
+      <div class="ref-tabs">
+        <div class="ref-tab-head" role="tablist">
+          <button class="active" type="button">Overview</button>
+          <button type="button">Details</button>
+          <button type="button">FAQ</button>
+        </div>
+        <div class="ref-tab-body" id="refTabBody">Review the current plan, stock and delivery details before you buy.</div>
+      </div>
+    </section>
+  </div>
 </main>
+</div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/eva-mobile-flow.js?v=20261228-global-launch"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/eva-mobile-flow.js?v=20261228-global-launch"></script>
 <script src="/product-variants.js?v=20260925-v1"></script>
 <script>
 (()=>{
  const tabs=[...document.querySelectorAll('.ref-tab-head button')];
  const body=document.getElementById('refTabBody');
  const copy=[
-  '专业 AI 服务，购买前请确认当前套餐、库存、地区限制与交付说明。',
-  '支持快速交付、正版渠道、使用说明与售后支持。具体功能以当前商品信息为准。',
-  '常见问题请在购买前确认套餐周期、库存状态、交付方式与售后范围。'
+  'Review the current plan, stock and delivery details before you buy.',
+  'Delivery details and support are shown for this product. Final terms are confirmed at checkout.',
+  'Check the plan length, stock status, delivery method and refund terms before you buy.'
  ];
  tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach(x=>x.classList.remove('active'));b.classList.add('active');body.textContent=copy[i]});
  const sync=()=>{const p=document.getElementById('pPrice')?.textContent?.trim();if(p)document.getElementById('planBasic').textContent=p};
  new MutationObserver(sync).observe(document.getElementById('pPrice'),{childList:true,subtree:true});sync();
- const cart=document.getElementById('addToCart');if(cart)cart.onclick=()=>{try{const p=JSON.parse(sessionStorage.getItem('eva-checkout-product')||'null');if(!p?.id){alert('产品信息尚未加载，请稍后再试。');return;}const key='eva-cart-v1';const items=JSON.parse(localStorage.getItem(key)||'[]');const next=Array.isArray(items)?items.filter(x=>String(x.id)!==String(p.id)):[];next.push(p);localStorage.setItem(key,JSON.stringify(next));cart.textContent='已加入购物车 ✓';setTimeout(()=>cart.textContent='加入购物车',1200);}catch{alert('无法保存购物车，请重试。')}};const fav=document.getElementById('favoriteBtn'),share=document.getElementById('shareBtn');
+ const cart=document.getElementById('addToCart');if(cart)cart.onclick=()=>{try{const p=JSON.parse(sessionStorage.getItem('eva-checkout-product')||'null');if(!p?.id){alert('Product details are still loading. Please try again.');return;}const key='eva-cart-v1';const items=JSON.parse(localStorage.getItem(key)||'[]');const next=Array.isArray(items)?items.filter(x=>String(x.id)!==String(p.id)):[];next.push(p);localStorage.setItem(key,JSON.stringify(next));cart.textContent='Added to cart ✓';setTimeout(()=>cart.textContent='Add to cart',1200);}catch{alert('Could not save the cart，Please try again。')}};const fav=document.getElementById('favoriteBtn'),share=document.getElementById('shareBtn');
  if(fav){const productId=new URLSearchParams(location.search).get('id');let token='';const loadFavorite=async()=>{try{const cfg=await fetch('/api/config').then(r=>r.json());const sb=supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});const {data:{session}}=await sb.auth.getSession();if(!session){fav.textContent='♡';return}token=session.access_token;const r=await fetch('/api/favorites',{headers:{authorization:'Bearer '+token}});const b=await r.json();if(!r.ok)throw Error(b.error||'Favorites unavailable');const on=(b.favorites||[]).some(x=>String(x.product_id)===String(productId));fav.textContent=on?'♥':'♡';fav.setAttribute('aria-pressed',String(on))}catch{fav.textContent='♡';fav.setAttribute('aria-pressed','false')}};loadFavorite();fav.onclick=async()=>{if(!productId)return;if(!token){location.href='/login.html?next='+encodeURIComponent(location.pathname+location.search);return}try{const on=fav.getAttribute('aria-pressed')==='true';const r=await fetch('/api/favorites'+(on?'?productId='+encodeURIComponent(productId):''),{method:on?'DELETE':'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:on?undefined:JSON.stringify({productId})});const b=await r.json();if(!r.ok)throw Error(b.error||'Unable to update favorite');fav.textContent=on?'♡':'♥';fav.setAttribute('aria-pressed',String(!on))}catch{}}}
  if(share)share.onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.getElementById('pName')?.textContent||'EVA AI MARKET',url:location.href});else await navigator.clipboard?.writeText(location.href)}catch{}};
 })();
